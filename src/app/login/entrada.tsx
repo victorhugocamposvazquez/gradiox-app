@@ -13,7 +13,7 @@ import { destinoOps, destinoSeguro } from "@/lib/sesion";
 const PUNTOS_INTERNOS = [
   { Icono: Building2, titulo: "Clientes", texto: "La ficha de cada empresa, con sus instalaciones, sus puntos de frío y las fotos." },
   { Icono: ClipboardList, titulo: "Visitas", texto: "La guía para ir a ver a un cliente y la lista de lo que hay que recoger." },
-  { Icono: ListChecks, titulo: "Tareas y plan", texto: "Lo que falta por hacer y en qué fase está Gradiox." },
+  { Icono: ListChecks, titulo: "Tareas y plan", texto: "Lo que falta por hacer y en qué fase está Centiox." },
 ];
 
 const PUNTOS = [
@@ -80,7 +80,7 @@ export function Entrada({ configurado, interno = false }: { configurado: boolean
           <Marca size={30} />
           <div className="flex flex-col gap-1.5">
             <h1 className="m-0 text-2xl font-semibold tracking-tight">{interno ? "Entrar al panel" : "Entrar"}</h1>
-            <p className="m-0 text-sm text-muted-foreground">{interno ? "Clientes, visitas, tareas y plan de Gradiox. Entra con el usuario interno, que no es el de la app." : "Gradiox vigila y optimiza a distancia cámaras frigoríficas y otros servicios de frío. Entra con el usuario y la contraseña que te han dado."}</p>
+            <p className="m-0 text-sm text-muted-foreground">{interno ? "Clientes, visitas, tareas y plan de Centiox. Entra con el usuario interno, que no es el de la app." : "Centiox vigila y optimiza a distancia cámaras frigoríficas y otros servicios de frío. Entra con el usuario y la contraseña que te han dado."}</p>
           </div>
           {configurado ? (
             <Card className="gap-0 py-5">
@@ -122,13 +122,13 @@ export function Entrada({ configurado, interno = false }: { configurado: boolean
           )}
           <p className="m-0 text-[13px] text-muted-foreground">
             La sesión dura 7 días en este dispositivo.{" "}
-            {interno ? "Solo para el equipo de Gradiox: los clientes no entran aquí." : <>Si no tienes acceso, pídeselo a quien te ha pasado este enlace. <a href="/presentacion" className="text-foreground underline underline-offset-4 hover:text-primary">Qué es Gradiox</a></>}
+            {interno ? "Solo para el equipo de Centiox: los clientes no entran aquí." : <>Si no tienes acceso, pídeselo a quien te ha pasado este enlace. <a href="/presentacion" className="text-foreground underline underline-offset-4 hover:text-primary">Qué es Centiox</a></>}
           </p>
         </div>
       </main>
 
       <aside className="hidden flex-col justify-center gap-8 border-l border-border bg-muted/40 px-12 py-12 lg:flex">
-        <p className="m-0 max-w-md font-[family-name:var(--gx-letra-marca)] text-2xl leading-tight font-medium tracking-tight">{interno ? "Panel interno de Gradiox." : "El sistema de optimización de refrigeración que necesitas."}</p>
+        <p className="m-0 max-w-md font-[family-name:var(--gx-letra-marca)] text-2xl leading-tight font-medium tracking-tight">{interno ? "Panel interno de Centiox." : "El sistema de optimización de refrigeración que necesitas."}</p>
         <ul className="m-0 flex max-w-md list-none flex-col gap-3 p-0">
           {(interno ? PUNTOS_INTERNOS : PUNTOS).map(({ Icono, titulo, texto }) => (
             <li key={titulo} className="flex gap-3 rounded-lg border border-border bg-card p-4 shadow-xs">

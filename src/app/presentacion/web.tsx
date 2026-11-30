@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Marca } from "@/components/marca";
 import "./web.css";
 
-const FRASE = "Una avería de madrugada cuesta producto, horas de trabajo y vida útil de los equipos. Gradiox la detecta antes, actúa sobre la instalación y lo deja todo registrado.".split(" ");
+const FRASE = "Una avería de madrugada cuesta producto, horas de trabajo y vida útil de los equipos. Centiox la detecta antes, actúa sobre la instalación y lo deja todo registrado.".split(" ");
 
 const CAPITULOS = [
   {
@@ -15,10 +15,10 @@ const CAPITULOS = [
     Icono: Zap,
     rotulo: "Ahorra costes",
     titulo: "Produce el frío cuando menos cuesta.",
-    texto: "Gradiox sigue el precio de la energía hora a hora y ajusta las consignas de forma automática: concentra la producción de frío en los tramos más favorables y la reduce en los más caros. Siempre con un margen de seguridad sobre los límites de cada servicio.",
+    texto: "Centiox sigue el precio de la energía hora a hora y ajusta las consignas de forma automática: concentra la producción de frío en los tramos más favorables y la reduce en los más caros. Siempre con un margen de seguridad sobre los límites de cada servicio.",
     puntos: ["Precio horario de hoy y de mañana, de Red Eléctrica", "Consumo estimado por servicio y por día", "Aperturas de puerta y desescarches prolongados, identificados"],
     imagen: "luz-light",
-    alt: "Pantalla Luz de Gradiox: precio por horas, plan del día y gasto de cada servicio",
+    alt: "Pantalla Luz de Centiox: precio por horas, plan del día y gasto de cada servicio",
   },
   {
     id: "rendimiento",
@@ -28,7 +28,7 @@ const CAPITULOS = [
     texto: "Horas de marcha y arranques del compresor, tendencia de temperatura y margen hasta el límite, en una sola ficha. Las averías típicas se identifican de forma automática y cada una lleva asociada su orden correctiva y las comprobaciones recomendadas.",
     puntos: ["Gráficas de una hora a treinta días, con puertas y desescarches", "Comparación de varios servicios en la misma gráfica", "Histórico de averías para detectar las que se repiten"],
     imagen: "ficha-light",
-    alt: "Ficha de una cámara en Gradiox: temperatura, compresor, consumo y gráfica de 24 horas",
+    alt: "Ficha de una cámara en Centiox: temperatura, compresor, consumo y gráfica de 24 horas",
   },
   {
     id: "mantenimiento",
@@ -38,7 +38,7 @@ const CAPITULOS = [
     texto: "Compresores, evaporadores y condensadores con su ficha y su historial de intervenciones. Las revisiones se planifican con fecha y las desviaciones de funcionamiento se detectan antes de que terminen en una parada.",
     puntos: ["Plan de revisiones preventivas, con calendario", "Órdenes de trabajo asignadas y seguidas hasta su cierre", "Libro de cada equipo, con sus intervenciones y sus causas"],
     imagen: "mantenimiento-light",
-    alt: "Pantalla Mantenimiento de Gradiox: órdenes de trabajo y revisiones",
+    alt: "Pantalla Mantenimiento de Centiox: órdenes de trabajo y revisiones",
   },
   {
     id: "tiempos",
@@ -48,7 +48,7 @@ const CAPITULOS = [
     texto: "Lo prioritario aparece primero. El relevo resume el estado de la instalación para quien entra, la ronda se registra desde el móvil y cada alarma tiene responsable y causa de cierre.",
     puntos: ["Relevo de turno y ronda diaria", "Recepción de mercancía con control de temperatura", "Informe diario y mensual, listos para imprimir"],
     imagen: "turno-light",
-    alt: "Pantalla Turno de Gradiox: relevo, ronda del día y entradas de mercancía",
+    alt: "Pantalla Turno de Centiox: relevo, ronda del día y entradas de mercancía",
   },
 ];
 
@@ -206,7 +206,7 @@ export function Web({ contacto }: { contacto?: string }) {
     <div className="gw" ref={raiz}>
       <header className={`gw-nav${pegada ? " pegada" : ""}`}>
         <div className="gw-ancho">
-          <Link href="/presentacion" aria-label="Gradiox, inicio"><Marca size={26} oscuro /></Link>
+          <Link href="/presentacion" aria-label="Centiox, inicio"><Marca size={26} oscuro /></Link>
           <nav aria-label="Secciones">
             <a href="#ahorro">Ahorro</a>
             <a href="#rendimiento">Rendimiento</a>
@@ -229,13 +229,13 @@ export function Web({ contacto }: { contacto?: string }) {
             <p className="gw-entrada sube">Controla el frío, optimiza el consumo energético y se anticipa a las averías. Menos pérdidas y más ahorro, sin que tengas que estar pendiente.</p>
             <p className="gw-acciones sube">
               {/* Sin usuario no se puede entrar: el botón pide la demostración en vez de llevar a una puerta cerrada. */}
-              <a href={contacto ? `mailto:${contacto}?subject=${encodeURIComponent("Demostración de Gradiox")}` : "#demostracion"} className="gw-boton">Pedir una demostración <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" /></a>
+              <a href={contacto ? `mailto:${contacto}?subject=${encodeURIComponent("Demostración de Centiox")}` : "#demostracion"} className="gw-boton">Pedir una demostración <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" /></a>
               <a href="#ahorro" className="gw-boton fantasma">Qué consigue</a>
             </p>
           </div>
         </section>
 
-        <Pieza n={1} texto="Animación: Gradiox muestra cada servicio de frío en vivo y concentra la producción de frío en las horas de menor coste." />
+        <Pieza n={1} texto="Animación: Centiox muestra cada servicio de frío en vivo y concentra la producción de frío en las horas de menor coste." />
 
         <div className="gw-cinta" aria-hidden="true">
           <div>
@@ -289,7 +289,7 @@ export function Web({ contacto }: { contacto?: string }) {
             <div className="gw-averia-texto">
               <p className="gw-rotulo" data-r>Cuando algo falla</p>
               <h2 data-r>Del aviso a la reparación, sin tiempos muertos.</h2>
-              <p data-r>El tiempo que se pierde en detectar una avería, reaccionar y documentarla se puede reducir: Gradiox puede ejecutar la primera actuación de forma automática. Menos tiempo de parada es menos riesgo para el producto y menos desgaste para los equipos.</p>
+              <p data-r>El tiempo que se pierde en detectar una avería, reaccionar y documentarla se puede reducir: Centiox puede ejecutar la primera actuación de forma automática. Menos tiempo de parada es menos riesgo para el producto y menos desgaste para los equipos.</p>
             </div>
             <ol className="gw-pasos-lista">
               {PASOS.map(({ paso, titulo, texto }, i) => (
@@ -306,7 +306,7 @@ export function Web({ contacto }: { contacto?: string }) {
           </div>
         </section>
 
-        <Pieza n={2} noche texto="Animación: Gradiox detecta la avería y ejecuta la orden correctiva, lleva el mantenimiento de los equipos y se consulta desde el móvil o la pantalla de pared." />
+        <Pieza n={2} noche texto="Animación: Centiox detecta la avería y ejecuta la orden correctiva, lleva el mantenimiento de los equipos y se consulta desde el móvil o la pantalla de pared." />
 
         <section className="gw-ventajas" id="funciones">
           <div className="gw-ancho">
@@ -327,15 +327,15 @@ export function Web({ contacto }: { contacto?: string }) {
         <section className="gw-vitrina">
           <div className="gw-ancho">
             <figure className="grande" data-r>
-              <img src="/web/pared-dark.webp" width={2000} height={1125} alt="Pantalla de pared de Gradiox: cada servicio en grande, para un televisor" loading="lazy" />
+              <img src="/web/pared-dark.webp" width={2000} height={1125} alt="Pantalla de pared de Centiox: cada servicio en grande, para un televisor" loading="lazy" />
               <figcaption><strong>Pantalla de pared.</strong> El estado de la instalación en un televisor, sin menús.</figcaption>
             </figure>
             <figure data-r>
-              <img src="/web/sistema-light.webp" width={1600} height={1000} alt="Pantalla Sistema de Gradiox: comprobaciones de toda la cadena" loading="lazy" />
+              <img src="/web/sistema-light.webp" width={1600} height={1000} alt="Pantalla Sistema de Centiox: comprobaciones de toda la cadena" loading="lazy" />
               <figcaption><strong>Sistema.</strong> Qué eslabón falla, de la sonda al aviso.</figcaption>
             </figure>
             <figure data-r>
-              <img src="/web/comparar-light.webp" width={1600} height={1000} alt="Pantalla Comparar de Gradiox: varios servicios en la misma gráfica" loading="lazy" />
+              <img src="/web/comparar-light.webp" width={1600} height={1000} alt="Pantalla Comparar de Centiox: varios servicios en la misma gráfica" loading="lazy" />
               <figcaption><strong>Comparar.</strong> Varios servicios en la misma gráfica.</figcaption>
             </figure>
           </div>
@@ -375,9 +375,9 @@ export function Web({ contacto }: { contacto?: string }) {
           <span className="gw-halo" aria-hidden="true" />
           <div className="gw-ancho">
             <h2 data-r>Míralo funcionando.</h2>
-            <p data-r>Te damos un usuario para ver la demostración, con datos simulados: no hay ninguna instalación conectada y las órdenes a los equipos están simuladas. Sirve para ver, pantalla a pantalla, cómo trabajaría Gradiox en tu instalación.</p>
+            <p data-r>Te damos un usuario para ver la demostración, con datos simulados: no hay ninguna instalación conectada y las órdenes a los equipos están simuladas. Sirve para ver, pantalla a pantalla, cómo trabajaría Centiox en tu instalación.</p>
             <p className="gw-acciones" data-r>
-              {contacto && <a href={`mailto:${contacto}?subject=${encodeURIComponent("Demostración de Gradiox")}`} className="gw-boton">Pedir una demostración <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" /></a>}
+              {contacto && <a href={`mailto:${contacto}?subject=${encodeURIComponent("Demostración de Centiox")}`} className="gw-boton">Pedir una demostración <ArrowRight size={18} strokeWidth={1.8} aria-hidden="true" /></a>}
               <Link href="/login" className={contacto ? "gw-boton fantasma" : "gw-boton"}>Ya tengo usuario: entrar</Link>
             </p>
             {!contacto && <p className="gw-menor" data-r>El usuario lo da quien te ha pasado esta dirección. Aquí no se pide ningún dato personal ni de pago.</p>}

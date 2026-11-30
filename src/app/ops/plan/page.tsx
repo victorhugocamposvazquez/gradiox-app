@@ -7,7 +7,7 @@ import { BarraMovil } from "@/components/ops/movil";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-export const metadata = { title: "Hoja de ruta · Gradiox" };
+export const metadata = { title: "Hoja de ruta · Centiox" };
 
 const VARIANTE_FUNCIONA: Record<Funciona, "bien" | "aviso" | "outline" | "acento"> = { real: "bien", simulado: "aviso", explica: "outline", prueba: "acento" };
 const VARIANTE_PLAN: Record<EstadoPlan, "bien" | "acento" | "aviso" | "outline"> = { hecho: "bien", curso: "acento", esperando: "aviso", pendiente: "outline" };
@@ -48,7 +48,7 @@ const enlaceExterno = (href: string) => href.startsWith("http");
 
 export default function HojaDeRuta() {
   const tuyas = TAREAS.filter((t) => t.quien === "Hugo" && t.estado !== "hecho");
-  const abiertas = TAREAS.filter((t) => t.quien === "Gradiox" && t.estado !== "hecho");
+  const abiertas = TAREAS.filter((t) => t.quien === "Centiox" && t.estado !== "hecho");
   const cerradas = TAREAS.filter((t) => t.estado === "hecho");
   const fecha = new Date(`${ACTUALIZADO}T12:00:00`).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 
@@ -65,7 +65,7 @@ export default function HojaDeRuta() {
       </header>
 
       <div className="rounded-lg border border-aviso/30 bg-aviso-fondo p-3 text-sm">
-        <span className="font-medium">Dónde estamos:</span> Gradiox lee y escribe en un autómata de verdad (el de pruebas de Antonio, 23 nov) y guarda lo que lee. Todavía no hay ninguna planta real conectada ni ningún dato de electricidad, así que no existe ningún COP ni ningún ahorro medido. El rendimiento y los planes están diseñados, no programados.
+        <span className="font-medium">Dónde estamos:</span> Centiox lee y escribe en un autómata de verdad (el de pruebas de Antonio, 23 nov) y guarda lo que lee. Todavía no hay ninguna planta real conectada ni ningún dato de electricidad, así que no existe ningún COP ni ningún ahorro medido. El rendimiento y los planes están diseñados, no programados.
       </div>
 
       <nav aria-label="En esta página" className="flex flex-wrap gap-2 text-sm">
@@ -222,7 +222,7 @@ export default function HojaDeRuta() {
           </Card>
           <Card className="gap-2">
             <CardHeader>
-              <CardTitle className="text-base">Lleva Gradiox · {abiertas.length}</CardTitle>
+              <CardTitle className="text-base">Lleva Centiox · {abiertas.length}</CardTitle>
               <CardDescription>Lo que está abierto y de qué depende</CardDescription>
             </CardHeader>
             <CardContent>{abiertas.length ? <Tareas lista={abiertas} /> : <p className="m-0 text-sm text-muted-foreground">Nada abierto.</p>}</CardContent>
@@ -242,7 +242,7 @@ export default function HojaDeRuta() {
           <Card className="gap-2">
             <CardHeader>
               <CardTitle className="text-base">Decisiones tomadas</CardTitle>
-              <CardDescription>Cómo se conecta Gradiox con cualquier instalación</CardDescription>
+              <CardDescription>Cómo se conecta Centiox con cualquier instalación</CardDescription>
             </CardHeader>
             <CardContent>
               <ul className="m-0 flex list-none flex-col divide-y p-0">

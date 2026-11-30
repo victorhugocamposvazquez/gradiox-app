@@ -4,18 +4,18 @@ import { ComoFuncionaSegun } from "@/components/como-funciona-segun";
 import { MasInfo } from "@/components/mas-info";
 import { CHIP_CONEXION, CONEXIONES, PALABRAS, PASOS, PREGUNTAS, ROTULO_CONEXION } from "@/lib/ayuda";
 
-export const metadata = { title: "Cómo funciona · Gradiox" };
+export const metadata = { title: "Cómo funciona · Centiox" };
 
 const ICONOS: Record<string, LucideIcon> = { controlador: Server, pasarela: Router, internet: Globe, nube: Cloud, avisos: Bell, pantalla: Smartphone };
 
-const MAPA: Record<string, string> = { controlador: "Controlador", pasarela: "Pasarela", internet: "Internet", nube: "Gradiox", avisos: "Avisos", pantalla: "Tu pantalla" };
+const MAPA: Record<string, string> = { controlador: "Controlador", pasarela: "Pasarela", internet: "Internet", nube: "Centiox", avisos: "Avisos", pantalla: "Tu pantalla" };
 
 export default function ComoFunciona() {
   const cabecera = (
       <header className="gx-cabecera">
         <div>
           <h1>Cómo funciona</h1>
-          <p className="gx-sub">Gradiox paso a paso. Cada paso tiene un botón con más detalle, para quien empieza y para quien ya sabe.</p>
+          <p className="gx-sub">Centiox paso a paso. Cada paso tiene un botón con más detalle, para quien empieza y para quien ya sabe.</p>
         </div>
       </header>
   );
@@ -23,7 +23,7 @@ export default function ComoFunciona() {
     <>
         <section className="gx-tarjeta realce gx-resumen" aria-label="En una frase">
           <span className="gx-chip">En una frase</span>
-          <p>Gradiox vigila el frío de una empresa las 24 horas, avisa antes de que se estropee el género y ayuda a gastar menos luz, usando los equipos que la empresa ya tiene.</p>
+          <p>Centiox vigila el frío de una empresa las 24 horas, avisa antes de que se estropee el género y ayuda a gastar menos luz, usando los equipos que la empresa ya tiene.</p>
         </section>
 
         <section className="gx-tarjeta" aria-labelledby="recorrido">
@@ -74,7 +74,7 @@ export default function ComoFunciona() {
 
         <section className="gx-tarjeta" aria-labelledby="conexiones">
           <h2 id="conexiones" className="gx-titulo-seccion">Con qué equipos se entiende</h2>
-          <p className="gx-sub">Gradiox se conecta a lo que el cliente ya tiene, sin cambiarle los equipos y sin atarle a una marca. Estas son las formas de conectar, de la más habitual a la menos.</p>
+          <p className="gx-sub">Centiox se conecta a lo que el cliente ya tiene, sin cambiarle los equipos y sin atarle a una marca. Estas son las formas de conectar, de la más habitual a la menos.</p>
           <ul className="gx-conexiones">
             {CONEXIONES.map((c) => (
               <li key={c.id}>

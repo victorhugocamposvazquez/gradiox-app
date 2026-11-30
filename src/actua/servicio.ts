@@ -11,7 +11,7 @@ import { PERIODOS, TARIFA_PARTIDA, TEXTO_MOTIVO, proponer, type Consignas, type 
 
 export class ErrorActua extends Error {}
 
-const POR = "Gradiox · actuación";
+const POR = "Centiox · actuación";
 /** Lo que se espera a que el programa recoja y ejecute las órdenes antes de dar la actuación por no hecha. */
 export const ESPERA_MS = 5 * 60_000;
 const DIAS_ANTES = 14;
@@ -98,7 +98,7 @@ export async function estadoActua(a: AlmacenPasarelas, p: Pasarela, ahora: numbe
     const pr = c.propuesta;
     const vista: CamaraVista = { ...base, techo: c.camara.techo, suelo: c.camara.suelo, avisos: c.avisos };
     // Con una actuación en marcha no se propone otra encima: primero se mide esta.
-    if (base.activa) return { ...vista, avisos: [], motivo: "Estas son las consignas que puso Gradiox. Hasta que no se mida su resultado, o se deshaga, no se propone otro cambio." };
+    if (base.activa) return { ...vista, avisos: [], motivo: "Estas son las consignas que puso Centiox. Hasta que no se mida su resultado, o se deshaga, no se propone otro cambio." };
     if (!pr.mejor) return { ...vista, motivo: TEXTO_MOTIVO[pr.motivo ?? "ya-esta"] };
     return {
       ...vista,
@@ -158,7 +158,7 @@ export async function aplicar(a: AlmacenPasarelas, p: Pasarela, clave: string, a
 export async function deshacer(a: AlmacenPasarelas, p: Pasarela, act: Actuacion, estado: "deshecha" | "revertida", motivo: string, ahora: number): Promise<Actuacion> {
   if (act.estado !== "aplicada") throw new ErrorActua("Esa actuación ya está deshecha");
   const ultimas = new Map((await a.ultimas(p.id)).map((l) => [l.v, l.x]));
-  // Solo se devuelven las consignas que siguen como las dejó Gradiox: si alguien las ha cambiado a mano en la planta, manda lo suyo.
+  // Solo se devuelven las consignas que siguen como las dejó Centiox: si alguien las ha cambiado a mano en la planta, manda lo suyo.
   const tocar = cambiosDe(act.vars, act.antes, act.despues).filter((c) => !ultimas.has(c.n) || cerca(ultimas.get(c.n), c.a));
   if (tocar.length) {
     const de = { ...act.antes };
@@ -190,7 +190,7 @@ export async function vigilar(a: AlmacenPasarelas, p: Pasarela, lote: LecturaOpc
       const r = mirarTecho(act, lote, ahora);
       if ("revertir" in r) {
         const como = r.revertir >= act.techo + URGENTE ? `La temperatura llegó a ${g(r.revertir)} °C, muy por encima del límite de seguridad (${g(act.techo)} °C)` : `La temperatura llevaba ${AGUANTE_MS / 60_000} minutos en el límite de seguridad (${g(act.techo)} °C)`;
-        await deshacer(a, p, act, "revertida", `${como}. Gradiox devolvió las consignas solo.`, ahora);
+        await deshacer(a, p, act, "revertida", `${como}. Centiox devolvió las consignas solo.`, ahora);
         hechas++;
       } else if (r.sobre !== act.sobre) await a.guardarActuacion(p.id, { ...act, sobre: r.sobre });
     }

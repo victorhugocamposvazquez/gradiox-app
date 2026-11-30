@@ -53,7 +53,7 @@ export default function Luz() {
             </div>
           </div>
           {faltaManana ? (
-            <p className="gx-vacio">El precio de mañana aún no está publicado. Red Eléctrica lo saca por la tarde; Gradiox lo mira cada media hora y aparecerá aquí solo.</p>
+            <p className="gx-vacio">El precio de mañana aún no está publicado. Red Eléctrica lo saca por la tarde; Centiox lo mira cada media hora y aparecerá aquí solo.</p>
           ) : (
             <>
               <p className="gx-vivo">
@@ -75,7 +75,7 @@ export default function Luz() {
             <strong>De dónde sale</strong>
             {precioReal ? (
               <p>
-                Es el PVPC por horas (el precio regulado de la luz) que publica Red Eléctrica de España en su servicio público de datos (REData, apidatos.ree.es). Los 24 precios del día se publican de una vez la tarde anterior y ya no cambian, así que lo que va en vivo es la hora: la barra marcada y el «ahora» cambian solos al dar la hora. Gradiox comprueba cada media hora que tiene los del día{precioLeido ? `; la última vez, a las ${hora(precioLeido)}` : ""}.
+                Es el PVPC por horas (el precio regulado de la luz) que publica Red Eléctrica de España en su servicio público de datos (REData, apidatos.ree.es). Los 24 precios del día se publican de una vez la tarde anterior y ya no cambian, así que lo que va en vivo es la hora: la barra marcada y el «ahora» cambian solos al dar la hora. Centiox comprueba cada media hora que tiene los del día{precioLeido ? `; la última vez, a las ${hora(precioLeido)}` : ""}.
               </p>
             ) : (
               <p>Ahora mismo no se ha podido leer el precio de Red Eléctrica, así que estas barras son una curva simulada con la forma de un día normal. Se vuelve a intentar cada media hora.</p>

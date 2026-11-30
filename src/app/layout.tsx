@@ -9,10 +9,10 @@ import { Armazon } from "@/components/armazon";
 import { DemoProvider } from "@/lib/store";
 
 export const metadata: Metadata = {
-  title: "Gradiox",
-  applicationName: "Gradiox",
-  icons: { icon: [{ url: "/icono2-64.png", sizes: "64x64" }, { url: "/icono2-192.png", sizes: "192x192" }], apple: "/icono2-180.png" },
-  appleWebApp: { capable: true, title: "Gradiox", statusBarStyle: "default" },
+  title: "Centiox",
+  applicationName: "Centiox",
+  icons: { icon: [{ url: "/centiox-icono-64.png", sizes: "64x64" }, { url: "/centiox-icono-192.png", sizes: "192x192" }], apple: "/centiox-icono-180.png" },
+  appleWebApp: { capable: true, title: "Centiox", statusBarStyle: "default" },
   description: "Control de servicios de frío: cámaras, túneles, muelles y muebles. Demostración con datos simulados.",
 };
 export const viewport: Viewport = {

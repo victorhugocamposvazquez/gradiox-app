@@ -1,4 +1,4 @@
-// Clientes de Gradiox: las empresas a las que se visita y se instala. Es la zona
+// Clientes de Centiox: las empresas a las que se visita y se instala. Es la zona
 // interna, no la ven los clientes. Cada cliente es una ficha con sus
 // instalaciones y, dentro de cada una, sus puntos de frío. Las fotos van aparte.
 
@@ -45,7 +45,7 @@ export const TONO_FASE: Record<Fase, string> = { sinvisitar: "neutro", visitada:
 export const CONEXION_APARATO = { "": "Sin decidir", cable: "Cable de red del cliente", movil: "Tarjeta de móvil propia" } as const;
 export type ConexionAparato = keyof typeof CONEXION_APARATO;
 
-/** El aparato de Gradiox puesto en una instalación. */
+/** El aparato de Centiox puesto en una instalación. */
 export type Aparato = { modelo: string; serie: string; pasarela: string; instalado: string; conexion: ConexionAparato; tarjeta: string; notas: string };
 export const aparatoVacio = (): Aparato => ({ modelo: "", serie: "", pasarela: "", instalado: "", conexion: "", tarjeta: "", notas: "" });
 
@@ -86,7 +86,7 @@ export type Instalacion = {
   notas: string;
   fase: Fase;
   aparato: Aparato;
-  /** Cómo se conecta Gradiox a esta instalación. */
+  /** Cómo se conecta Centiox a esta instalación. */
   tecnica: Tecnica;
   puntos: PuntoFrio[];
 };

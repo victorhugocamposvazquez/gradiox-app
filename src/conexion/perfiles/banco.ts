@@ -7,7 +7,7 @@ import type { Perfil } from "../perfil";
  */
 export const PERFIL_BANCO: Perfil = {
   id: "banco-camara-v1",
-  marca: "Gradiox",
+  marca: "Centiox",
   modelo: "Controlador simulado de cámara",
   origen: "Banco de pruebas. No es un equipo real.",
   senales: {

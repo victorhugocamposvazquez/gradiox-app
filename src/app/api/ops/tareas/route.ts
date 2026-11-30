@@ -1,7 +1,7 @@
 import { ErrorTareas, validarTarea } from "@/tareas/github";
 import { conTareas, cuerpoJson } from "@/tareas/rutas";
 
-// Tareas de Gradiox. Solo con sesión iniciada.
+// Tareas de Centiox. Solo con sesión iniciada.
 export const dynamic = "force-dynamic";
 
 export const GET = () => conTareas(async (t) => ({ activadas: true, tareas: await t.listar() }));

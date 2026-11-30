@@ -1,6 +1,6 @@
 "use client";
 
-// La ficha técnica de una nave: cómo se conecta Gradiox, con qué permiso, señales y documentos.
+// La ficha técnica de una nave: cómo se conecta Centiox, con qué permiso, señales y documentos.
 // Vive como pestaña de la página de la nave y comparte con ella la ficha del cliente.
 
 import Link from "next/link";
@@ -132,7 +132,7 @@ export function FichaTecnicaNave({ id, ficha, inst }: { id: string; ficha: Retur
     }
   };
 
-  const resumen = [t.permiso ? PERMISOS[t.permiso] : "", t.via === "opcua" && t.usuario ? `Acceso de Gradiox: ${USUARIOS[t.usuario].toLowerCase()}` : "", t.direccion].filter(Boolean).join(" · ");
+  const resumen = [t.permiso ? PERMISOS[t.permiso] : "", t.via === "opcua" && t.usuario ? `Acceso de Centiox: ${USUARIOS[t.usuario].toLowerCase()}` : "", t.direccion].filter(Boolean).join(" · ");
   return (
     <div className="flex flex-col gap-4">
       {t.enviada > 0 && (
@@ -236,12 +236,12 @@ export function FichaTecnicaNave({ id, ficha, inst }: { id: string; ficha: Retur
             </div>
           </Seccion>
 
-          <Seccion titulo={<><Orden n={2} />Cómo se conecta Gradiox</>} descripcion="Por dónde lee la pasarela de Gradiox y con qué permiso. Las contraseñas no se apuntan aquí.">
+          <Seccion titulo={<><Orden n={2} />Cómo se conecta Centiox</>} descripcion="Por dónde lee la pasarela de Centiox y con qué permiso. Las contraseñas no se apuntan aquí.">
             <div className={FORMULARIO}>
-              <Dato campo="via" rotulo="Vía de conexión (protocolo)" ayuda="El idioma en que Gradiox habla con los equipos. Con autómata, lo normal es OPC UA. Con controladores sueltos, Modbus.">
+              <Dato campo="via" rotulo="Vía de conexión (protocolo)" ayuda="El idioma en que Centiox habla con los equipos. Con autómata, lo normal es OPC UA. Con controladores sueltos, Modbus.">
                 <Opciones<Via> valor={t.via} opciones={VIAS} alCambiar={(v) => tecnica({ via: v })} />
               </Dato>
-              <Dato campo="permiso" rotulo="Qué puede hacer Gradiox (permisos)" ayuda="Se empieza solo leyendo. Las órdenes se acuerdan aparte.">
+              <Dato campo="permiso" rotulo="Qué puede hacer Centiox (permisos)" ayuda="Se empieza solo leyendo. Las órdenes se acuerdan aparte.">
                 <Opciones<Permiso> valor={t.permiso} opciones={PERMISOS} alCambiar={(v) => tecnica({ permiso: v })} />
               </Dato>
               {t.via !== "modbus-rtu" && (
@@ -254,7 +254,7 @@ export function FichaTecnicaNave({ id, ficha, inst }: { id: string; ficha: Retur
                   <Dato campo="acceso" rotulo="Cómo se entra (autenticación)" ayuda="Lo que pide el autómata para dejar leer.">
                     <Opciones<Acceso> valor={t.acceso} opciones={ACCESOS} alCambiar={(v) => tecnica({ acceso: v })} />
                   </Dato>
-                  <Dato campo="usuario" rotulo="Usuario de solo lectura para Gradiox" ayuda="Hay que pedírselo a quien programa el autómata. Aquí solo se apunta si ya está, nunca la contraseña.">
+                  <Dato campo="usuario" rotulo="Usuario de solo lectura para Centiox" ayuda="Hay que pedírselo a quien programa el autómata. Aquí solo se apunta si ya está, nunca la contraseña.">
                     <Opciones<UsuarioGradiox> valor={t.usuario} opciones={USUARIOS} alCambiar={(v) => tecnica({ usuario: v })} />
                   </Dato>
                 </>
@@ -278,7 +278,7 @@ export function FichaTecnicaNave({ id, ficha, inst }: { id: string; ficha: Retur
             </div>
           </Seccion>
 
-          <Seccion titulo={<><Orden n={4} />Pasarela de Gradiox: dónde va y por dónde sale</>} descripcion="La pasarela lee los equipos y envía los datos por internet. Puede ser un aparato nuestro o un programa en un ordenador del cliente: se elige en cada instalación.">
+          <Seccion titulo={<><Orden n={4} />Pasarela de Centiox: dónde va y por dónde sale</>} descripcion="La pasarela lee los equipos y envía los datos por internet. Puede ser un aparato nuestro o un programa en un ordenador del cliente: se elige en cada instalación.">
             <div className={FORMULARIO}>
               <Dato campo="soporte" rotulo="Dónde va la pasarela" ayuda="Aparato nuestro: igual en todos los clientes y lo mantenemos nosotros. Ordenador del cliente: más rápido de poner si ya tiene uno encendido siempre en la red del autómata.">
                 <Opciones<Soporte> valor={t.soporte} opciones={SOPORTES} alCambiar={(v) => tecnica({ soporte: v })} />
@@ -299,7 +299,7 @@ export function FichaTecnicaNave({ id, ficha, inst }: { id: string; ficha: Retur
             <EditorSenales senales={t.senales} camaras={inst.puntos.map((p, n) => ({ id: p.id, nombre: p.nombre || `Cámara ${n + 1}` }))} alCambiar={(senales) => tecnica({ senales })} />
           </Seccion>
 
-          <Seccion ancla="t-equipos" titulo={<><Orden n={6} />Equipos de medida que ya tiene</>} descripcion="Lo normal es que la instalación ya los tenga. Mira si existen y si el autómata los lee: si los lee, Gradiox los usa sin comprar nada. Solo lo que falte tiene coste (ver Automatización).">
+          <Seccion ancla="t-equipos" titulo={<><Orden n={6} />Equipos de medida que ya tiene</>} descripcion="Lo normal es que la instalación ya los tenga. Mira si existen y si el autómata los lee: si los lee, Centiox los usa sin comprar nada. Solo lo que falte tiene coste (ver Automatización).">
             <div className={FORMULARIO}>
               {IDS_EQUIPO.map((k) => (
                 <Dato key={k} campo={`equipo-${k}`} rotulo={EQUIPOS_DATO[k].nombre} ayuda={`${EQUIPOS_DATO[k].paraQue} Mejora: ${EQUIPOS_DATO[k].mejora}`}>

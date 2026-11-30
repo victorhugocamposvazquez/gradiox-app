@@ -1,5 +1,5 @@
 // La prueba de arranque: una hora guiada para sacar la huella de una cámara sin
-// esperar a que la enseñen sus ciclos. Gradiox no para ni arranca nada a la
+// esperar a que la enseñen sus ciclos. Centiox no para ni arranca nada a la
 // fuerza: solo sube la consigna unos grados y la vuelve a dejar donde estaba.
 // El regulador de la propia cámara, con todas sus protecciones, es quien para y
 // arranca el compresor. Mientras sube se mide lo que pierde; mientras vuelve,

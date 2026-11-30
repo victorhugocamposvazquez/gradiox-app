@@ -39,7 +39,7 @@ export default function Recepcion() {
     const url = URL.createObjectURL(new Blob([`﻿${recepcionesCsv(recepciones, servicio)}`], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "gradiox-recepciones.csv";
+    a.download = "centiox-recepciones.csv";
     a.click();
     URL.revokeObjectURL(url);
   };

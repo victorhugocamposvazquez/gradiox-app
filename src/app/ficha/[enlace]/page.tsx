@@ -42,7 +42,7 @@ function Comentar({ campo, pregunta = "Comentar" }: { campo: CampoComentario; pr
     );
   return (
     <label className="gx-comentario">
-      <span><MessageSquare size={14} strokeWidth={1.7} aria-hidden="true" /> Su comentario sobre este dato{actual?.resuelto ? " · Revisado por Gradiox" : ""}</span>
+      <span><MessageSquare size={14} strokeWidth={1.7} aria-hidden="true" /> Su comentario sobre este dato{actual?.resuelto ? " · Revisado por Centiox" : ""}</span>
       <AreaTexto rows={2} autoFocus={abierto && !actual} value={actual?.texto ?? ""} maxLength={MAX_COMENTARIO} placeholder="Qué corregiría, qué no se entiende o qué falta preguntar." onChange={(ev) => poner(campo, ev.target.value)} onBlur={() => setAbierto(false)} />
     </label>
   );
@@ -133,7 +133,7 @@ export default function FichaPorEnlace() {
         {fallo ? (
           <section className="gx-tarjeta">
             <h1>Este enlace no está disponible</h1>
-            <p className="gx-nota">{fallo}. Pide uno nuevo a la persona de Gradiox que te lo envió.</p>
+            <p className="gx-nota">{fallo}. Pide uno nuevo a la persona de Centiox que te lo envió.</p>
           </section>
         ) : (
           <p className="gx-sub">Abriendo la ficha…</p>
@@ -230,7 +230,7 @@ export default function FichaPorEnlace() {
       <div className="gx-pila">
         <section className="gx-tarjeta realce gx-externa-intro">
           <span className="gx-chip">Ficha de conexión</span>
-          <h1>Su instalación de frío, optimizada con Gradiox</h1>
+          <h1>Su instalación de frío, optimizada con Centiox</h1>
           <p className="gx-externa-sitio">{[f.empresa, f.instalacion].filter(Boolean).join(" · ")}</p>
         </section>
 
@@ -253,7 +253,7 @@ export default function FichaPorEnlace() {
                 <Dato campo="acceso" rotulo="Cómo se entra (autenticación)">
                   <Opciones<Acceso> valor={t.acceso} opciones={ACCESOS_T} alCambiar={(v) => tecnica({ acceso: v })} />
                 </Dato>
-                <Dato campo="usuario" rotulo="Usuario de solo lectura para Gradiox" ayuda="Indique solo si está creado. No escriba aquí la contraseña: se entrega por otro canal.">
+                <Dato campo="usuario" rotulo="Usuario de solo lectura para Centiox" ayuda="Indique solo si está creado. No escriba aquí la contraseña: se entrega por otro canal.">
                   <Opciones<UsuarioGradiox> valor={t.usuario} opciones={USUARIOS_T} alCambiar={(v) => tecnica({ usuario: v })} />
                 </Dato>
               </>
@@ -276,7 +276,7 @@ export default function FichaPorEnlace() {
         </section>
 
         <details className="gx-tarjeta gx-plegable" open>
-          <summary><h2><span className="gx-orden">4</span> Datos de la instalación</h2><small>Es lo que Gradiox tiene apuntado. Confirme que es correcto y corrija o complete lo que haga falta.</small></summary>
+          <summary><h2><span className="gx-orden">4</span> Datos de la instalación</h2><small>Es lo que Centiox tiene apuntado. Confirme que es correcto y corrija o complete lo que haga falta.</small></summary>
           <div className="gx-formulario gx-ficha gx-adicionales">
             {conPlc && (
               <>
@@ -291,10 +291,10 @@ export default function FichaPorEnlace() {
             <Dato campo="programador" rotulo="Persona de contacto (quien programa el autómata)" ayuda="Nombre y teléfono o correo.">
               <input value={f.programador} maxLength={240} onChange={(ev) => cambiar({ programador: ev.target.value })} />
             </Dato>
-            <Dato campo="permiso" rotulo="Qué podrá hacer Gradiox (permisos)" ayuda="Se propone empezar en solo lectura.">
+            <Dato campo="permiso" rotulo="Qué podrá hacer Centiox (permisos)" ayuda="Se propone empezar en solo lectura.">
               <Opciones<Permiso> valor={t.permiso} opciones={PERMISOS_T} alCambiar={(v) => tecnica({ permiso: v })} />
             </Dato>
-            <Dato campo="enchufar" rotulo="¿Se puede conectar un equipo a la red de los equipos (red de control)?" ayuda="El equipo de Gradiox es una pasarela (gateway) que solo abre conexiones salientes hacia internet (HTTPS, puerto 443).">
+            <Dato campo="enchufar" rotulo="¿Se puede conectar un equipo a la red de los equipos (red de control)?" ayuda="El equipo de Centiox es una pasarela (gateway) que solo abre conexiones salientes hacia internet (HTTPS, puerto 443).">
               <Opciones<Enchufar> valor={t.enchufar} opciones={ENCHUFAR_T} alCambiar={(v) => tecnica({ enchufar: v })} />
             </Dato>
             <Dato campo="internet" rotulo="¿Hay salida a internet en ese punto?">
@@ -336,23 +336,23 @@ export default function FichaPorEnlace() {
         <section className={`gx-tarjeta gx-enviar${enviada && !cambiada ? " hecho" : ""}`} aria-live="polite">
           {enviada > 0 && !cambiada ? (
             <>
-              <h2><CircleCheck size={20} strokeWidth={1.7} aria-hidden="true" /> Enviado a Gradiox</h2>
+              <h2><CircleCheck size={20} strokeWidth={1.7} aria-hidden="true" /> Enviado a Centiox</h2>
               <p>Hemos recibido la ficha el {cuando(enviada)}. Gracias.</p>
               <p className="gx-nota">Si necesita corregir o añadir algo, cambie el dato aquí mismo, hoy o cualquier otro día desde este enlace, y vuelva a pulsar «Enviar».</p>
             </>
           ) : (
             <>
               <h2>{enviada > 0 ? "Hay cambios sin enviar" : "Cuando termine, envíe la ficha"}</h2>
-              <p>{enviada > 0 ? `La ficha se envió el ${cuando(enviada)} y después se ha cambiado algo. Los cambios están guardados; pulse «Enviar los cambios» para avisar a Gradiox.` : "Lo que ha escrito se guarda solo, como borrador. Al enviar, avisamos a Gradiox de que ya puede revisarla. Puede enviarla aunque falte algún dato y volver después a este enlace a corregirla o completarla."}</p>
+              <p>{enviada > 0 ? `La ficha se envió el ${cuando(enviada)} y después se ha cambiado algo. Los cambios están guardados; pulse «Enviar los cambios» para avisar a Centiox.` : "Lo que ha escrito se guarda solo, como borrador. Al enviar, avisamos a Centiox de que ya puede revisarla. Puede enviarla aunque falte algún dato y volver después a este enlace a corregirla o completarla."}</p>
               {falloEnvio && <p className="gx-nota" role="alert" style={{ color: "var(--gx-error)" }}>{falloEnvio}. Vuelva a intentarlo.</p>}
               <button type="button" className="gx-boton" disabled={enviando} onClick={() => void entregar()}>
-                {enviando ? <LoaderCircle size={17} aria-hidden="true" className="gx-gira" /> : <Send size={17} strokeWidth={1.7} aria-hidden="true" />} {enviando ? "Enviando…" : enviada > 0 ? "Enviar los cambios" : "Enviar a Gradiox"}
+                {enviando ? <LoaderCircle size={17} aria-hidden="true" className="gx-gira" /> : <Send size={17} strokeWidth={1.7} aria-hidden="true" />} {enviando ? "Enviando…" : enviada > 0 ? "Enviar los cambios" : "Enviar a Centiox"}
               </button>
             </>
           )}
         </section>
 
-        <p className="gx-nota gx-externa-pie">Enlace privado de Gradiox para esta instalación. No lo reenvíe a terceros.</p>
+        <p className="gx-nota gx-externa-pie">Enlace privado de Centiox para esta instalación. No lo reenvíe a terceros.</p>
       </div>
     </main>
     </NotasCtx.Provider>

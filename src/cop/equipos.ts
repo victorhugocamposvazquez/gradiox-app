@@ -69,7 +69,7 @@ export const EQUIPOS_MEDIDA = {
   puertas: {
     nombre: "Contactos de puerta o señal de muelle",
     paraQue: "Dicen cuándo se abre una cámara o entra mercancía.",
-    mejora: "Gradiox aparta esa cámara a tiempo en vez de deducirlo por la subida de temperatura.",
+    mejora: "Centiox aparta esa cámara a tiempo en vez de deducirlo por la subida de temperatura.",
     habilita: "Aviso de puerta abierta (A19); parada del automático en esa cámara al entrar mercancía.",
     nivel: 3,
     imprescindible: false,
@@ -87,8 +87,8 @@ export const EQUIPOS_MEDIDA = {
   detectoresNh3: {
     nombre: "Detectores de amoniaco conectados al autómata",
     paraQue: "Avisan de una fuga en la sala.",
-    mejora: "Gradiox puede parar cualquier ajuste al momento si hay fuga.",
-    habilita: "Parada total del automático y aviso (A18). La sala de máquinas ya suele tenerlos; solo falta que Gradiox los lea.",
+    mejora: "Centiox puede parar cualquier ajuste al momento si hay fuga.",
+    habilita: "Parada total del automático y aviso (A18). La sala de máquinas ya suele tenerlos; solo falta que Centiox los lea.",
     nivel: 3,
     imprescindible: true,
     siFalta: "0 € si ya van al autómata",

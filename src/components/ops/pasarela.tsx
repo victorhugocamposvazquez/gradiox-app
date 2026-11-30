@@ -247,7 +247,7 @@ function ElegirEscribible({ p, lecturas, ya, alAnadir, ocupado }: { p: Pasarela;
       {actual && (
         <div className="gx-fila ancho">
           <Button type="button" variant="outline" size="sm" disabled={!limitesBien || ocupado} onClick={anadir}><Plus aria-hidden="true" /> Añadir</Button>
-          <span className="gx-nota">{sino ? "Es de sí o no: no lleva límites." : min.trim() && max.trim() && !limitesBien ? "El mínimo tiene que ser menor que el máximo." : "Gradiox nunca escribirá fuera de estos límites."}</span>
+          <span className="gx-nota">{sino ? "Es de sí o no: no lleva límites." : min.trim() && max.trim() && !limitesBien ? "El mínimo tiene que ser menor que el máximo." : "Centiox nunca escribirá fuera de estos límites."}</span>
         </div>
       )}
     </div>
@@ -296,7 +296,7 @@ function Ordenes({ p, lecturas, historial, ahora, orden, ocupado }: { p: Pasarel
           {e?.activa ? (
             <BotonConfirmar texto="Apagar" pregunta="Se dejan de dar órdenes y se anula lo pendiente." si="Apagar las órdenes" disabled={ocupado} icono={<PowerOff size={17} strokeWidth={1.6} aria-hidden="true" />} alConfirmar={() => void orden({ accion: "escritura", activa: false }, "Órdenes apagadas.")} />
           ) : (
-            <BotonConfirmar texto="Activar" pregunta="Gradiox podrá cambiar estas variables cuando alguien dé una orden aquí." si="Activar las órdenes" className="gx-boton" disabled={ocupado || !variables.length} icono={<Power size={17} strokeWidth={1.6} aria-hidden="true" />} alConfirmar={() => void orden({ accion: "escritura", activa: true }, "Órdenes activadas aquí.")} />
+            <BotonConfirmar texto="Activar" pregunta="Centiox podrá cambiar estas variables cuando alguien dé una orden aquí." si="Activar las órdenes" className="gx-boton" disabled={ocupado || !variables.length} icono={<Power size={17} strokeWidth={1.6} aria-hidden="true" />} alConfirmar={() => void orden({ accion: "escritura", activa: true }, "Órdenes activadas aquí.")} />
           )}
         </li>
         <li className={programa ? "puesta" : undefined}>

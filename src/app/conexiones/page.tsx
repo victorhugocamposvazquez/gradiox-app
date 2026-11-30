@@ -128,7 +128,7 @@ export default function Conexiones() {
         {vista === "esquema" ? (
           <>
             <section className="gx-tarjeta gx-esquema" aria-label="Esquema de la conexión">
-              <Nodo Icono={Cloud} titulo="Gradiox" detalle="Este programa" caido={false} />
+              <Nodo Icono={Cloud} titulo="Centiox" detalle="Este programa" caido={false} />
               <Cable roto={pasarelaCaida !== undefined} />
               <Nodo Icono={Router} titulo={PASARELA.nombre} detalle={pasarelaCaida !== undefined ? `Sin conexión desde las ${hora(pasarelaCaida)}` : `Contestó ${hace(ultimoSondeo)}`} caido={pasarelaCaida !== undefined}>
                 {corte(PASARELA.id, pasarelaCaida !== undefined)}

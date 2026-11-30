@@ -1,4 +1,4 @@
-// Trabajador de servicio de Gradiox. Enseña las notificaciones del sistema y abre
+// Trabajador de servicio de Centiox. Enseña las notificaciones del sistema y abre
 // la pantalla que toca al pulsarlas. El oyente «push» está preparado para cuando
 // haya un servidor que envíe avisos con la app cerrada; hoy nadie los envía.
 self.addEventListener("install", () => self.skipWaiting());
@@ -12,11 +12,11 @@ self.addEventListener("push", (e) => {
     d = {};
   }
   e.waitUntil(
-    self.registration.showNotification(d.titulo || "Gradiox", {
+    self.registration.showNotification(d.titulo || "Centiox", {
       body: d.texto || "",
       tag: d.id,
-      icon: "/icono2-192.png",
-      badge: "/icono2-192.png",
+      icon: "/centiox-icono-192.png",
+      badge: "/centiox-icono-192.png",
       data: { href: d.href || "/notificaciones" },
     }),
   );

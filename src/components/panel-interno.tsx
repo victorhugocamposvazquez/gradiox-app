@@ -29,7 +29,7 @@ import {
 } from "./ui/sidebar";
 
 /**
- * El armazón del panel interno de Gradiox: selector de cliente arriba (estilo workspace)
+ * El armazón del panel interno de Centiox: selector de cliente arriba (estilo workspace)
  * que cambia la barra lateral al panel dedicado del cliente activo y sus instalaciones,
  * o a la vista global de operaciones. El buscador (⌘K) lleva a cualquier sitio.
  */
@@ -66,7 +66,7 @@ export function PanelInterno({ children }: { children: ReactNode }) {
           {/* En el móvil, arriba el menú, la marca y el usuario (como en cualquier app); abajo las secciones de cada día, al alcance del pulgar. */}
           <header data-slot="ops-arriba" className="sticky top-0 z-10 flex h-12 items-center gap-1 border-b bg-background/90 px-3 backdrop-blur md:hidden">
             <BotonMenu />
-            <Link href="/ops" className="flex items-center gap-1.5" aria-label="Gradiox, panel interno">
+            <Link href="/ops" className="flex items-center gap-1.5" aria-label="Centiox, panel interno">
               <Marca size={20} />
               <span className="font-[family-name:var(--gx-letra-logo)] text-sm font-semibold text-primary">ops</span>
             </Link>
@@ -113,7 +113,7 @@ function Barra({ ruta, oscuro, cambiarTema, salir, buscar }: { ruta: string; osc
     <Sidebar>
       <SidebarHeader className="gap-2.5 px-3 pt-3">
         <div className="flex items-center justify-between px-1">
-          <Link href="/ops" className="flex items-center gap-1.5" aria-label="Gradiox, panel interno">
+          <Link href="/ops" className="flex items-center gap-1.5" aria-label="Centiox, panel interno">
             <Marca size={20} />
             <span className="mt-0.5 font-[family-name:var(--gx-letra-logo)] text-sm font-semibold text-primary">ops</span>
           </Link>
@@ -452,7 +452,7 @@ function UsuarioOps({ oscuro, cambiarTema, salir, buscar }: { oscuro: boolean; c
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-56">
         <DropdownMenuLabel className="font-normal">
-          <span className="block text-sm font-medium text-foreground">Equipo Gradiox</span>
+          <span className="block text-sm font-medium text-foreground">Equipo Centiox</span>
           <span className="block text-xs text-muted-foreground">Panel interno</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />

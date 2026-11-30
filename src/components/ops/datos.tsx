@@ -14,7 +14,7 @@ function tamano(bytes: number) {
   return `${(bytes / 1024 ** 3).toLocaleString("es-ES", { maximumFractionDigits: 1 })} GB`;
 }
 
-/** Lo que Gradiox guarda de una instalación, cuánto tiempo lo conserva y cuánto ocupa. */
+/** Lo que Centiox guarda de una instalación, cuánto tiempo lo conserva y cuánto ocupa. */
 export function DatosGuardados({ id, irAHistoricos }: { id: string; irAHistoricos: () => void }) {
   const [datos, setDatos] = useState<RespuestaDatos | null>(null);
   const [fallo, setFallo] = useState("");
@@ -63,7 +63,7 @@ export function DatosGuardados({ id, irAHistoricos }: { id: string; irAHistorico
         <ol className="gx-datos-pasos">
           <li>
             <strong>Solo lo que cambia</strong>
-            <p>La pasarela lee cada variable cada pocos segundos. Gradiox guarda una lectura cuando el valor cambia. Si no cambia, guarda una de control cada {r.controlMin} minutos, para saber que la variable sigue viva y con el mismo valor.</p>
+            <p>La pasarela lee cada variable cada pocos segundos. Centiox guarda una lectura cuando el valor cambia. Si no cambia, guarda una de control cada {r.controlMin} minutos, para saber que la variable sigue viva y con el mismo valor.</p>
           </li>
           <li>
             <strong>El detalle, {r.diasDetalle} días</strong>

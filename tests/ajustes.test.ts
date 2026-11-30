@@ -27,13 +27,13 @@ const con = (galleta: string, cuerpo?: object) =>
   });
 
 describe("mis datos", () => {
-  it("el equipo empieza como Gradiox y guarda su nombre y empresa", async () => {
-    expect(await datosEquipo(ajustesEnMemoria())).toEqual({ nombre: "Equipo de Gradiox", empresa: "Gradiox" });
+  it("el equipo empieza como Centiox y guarda su nombre y empresa", async () => {
+    expect(await datosEquipo(ajustesEnMemoria())).toEqual({ nombre: "Equipo de Centiox", empresa: "Centiox" });
     const galleta = await crearSesion(C);
-    expect(await (await quienSoy(con(galleta))).json()).toMatchObject({ tipo: "equipo", empresa: "Gradiox" });
-    const r = await guardarDatos(con(galleta, { nombre: "  Hugo   Campos ", empresa: "Gradiox S.L." }));
+    expect(await (await quienSoy(con(galleta))).json()).toMatchObject({ tipo: "equipo", empresa: "Centiox" });
+    const r = await guardarDatos(con(galleta, { nombre: "  Hugo   Campos ", empresa: "Centiox S.L." }));
     expect(r.status).toBe(200);
-    expect(await (await quienSoy(con(galleta))).json()).toMatchObject({ tipo: "equipo", nombre: "Hugo Campos", empresa: "Gradiox S.L." });
+    expect(await (await quienSoy(con(galleta))).json()).toMatchObject({ tipo: "equipo", nombre: "Hugo Campos", empresa: "Centiox S.L." });
     expect((await guardarDatos(con(galleta, { nombre: "Hugo", empresa: " " }))).status).toBe(400);
   });
 

@@ -1,7 +1,7 @@
 import { apunte, resumir, validarCliente } from "@/clientes/modelo";
 import { ErrorClientes, conClientes, cuerpoJson, lecturasActuales } from "@/clientes/rutas";
 
-// Clientes de Gradiox (zona interna). Solo con sesión iniciada.
+// Clientes de Centiox (zona interna). Solo con sesión iniciada.
 export const dynamic = "force-dynamic";
 
 export const GET = () =>

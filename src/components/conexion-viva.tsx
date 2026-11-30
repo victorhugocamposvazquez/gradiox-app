@@ -62,7 +62,7 @@ function UnaInstalacion({ i, ahora, titulo }: { i: InstalacionViva; ahora: numbe
     <>
       {titulo && <h2 className="gx-titulo-seccion suelto">{i.nombre}</h2>}
       <section className="gx-tarjeta gx-esquema" aria-label={`Esquema de la conexión de ${i.nombre}`}>
-        <Nodo Icono={Cloud} titulo="Gradiox" detalle="Este programa" caido={false} />
+        <Nodo Icono={Cloud} titulo="Centiox" detalle="Este programa" caido={false} />
         <Cable roto={callada} />
         <Nodo
           Icono={Router}
@@ -203,7 +203,7 @@ export function EnlacesDocs({ conexiones = false }: { conexiones?: boolean }) {
   return (
     <p className="gx-docs">
       {conexiones && <Link href="/conexiones" className="gx-boton secundario"><Router size={16} strokeWidth={1.7} aria-hidden="true" /> Esquema de conexiones</Link>}
-      <Link href="/como-funciona/funciones" className="gx-boton secundario"><ListChecks size={16} strokeWidth={1.7} aria-hidden="true" /> Qué hace Gradiox</Link>
+      <Link href="/como-funciona/funciones" className="gx-boton secundario"><ListChecks size={16} strokeWidth={1.7} aria-hidden="true" /> Qué hace Centiox</Link>
       <Link href="/como-funciona/seguridad" className="gx-boton secundario"><ShieldCheck size={16} strokeWidth={1.7} aria-hidden="true" /> Seguridad</Link>
     </p>
   );
@@ -217,7 +217,7 @@ export function ComoFuncionaVivo({ u, general }: { u: UbicacionViva; general: Re
       <header className="gx-cabecera">
         <div>
           <h1>Cómo funciona</h1>
-          <p className="gx-sub">Así está montado Gradiox en {u.nombre}{u.cliente ? `, de ${u.cliente.nombre}` : ""}: lo que hay configurado y cómo está ahora mismo.</p>
+          <p className="gx-sub">Así está montado Centiox en {u.nombre}{u.cliente ? `, de ${u.cliente.nombre}` : ""}: lo que hay configurado y cómo está ahora mismo.</p>
         </div>
       </header>
       <div className="gx-pila">
@@ -230,7 +230,7 @@ export function ComoFuncionaVivo({ u, general }: { u: UbicacionViva; general: Re
           </section>
         ))}
         <details className="gx-general">
-          <summary>Gradiox en general: cómo funciona con cualquier instalación</summary>
+          <summary>Centiox en general: cómo funciona con cualquier instalación</summary>
           <div className="gx-pila">{general}</div>
         </details>
       </div>

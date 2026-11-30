@@ -16,11 +16,11 @@ export const PASOS: Tema[] = [
   {
     id: "controlador",
     titulo: "La cámara ya tiene un controlador",
-    corto: "Cada cámara lleva un aparato con pantalla que mide la temperatura y decide cuándo arranca el frío. Gradiox no lo sustituye: lo aprovecha.",
+    corto: "Cada cámara lleva un aparato con pantalla que mide la temperatura y decide cuándo arranca el frío. Centiox no lo sustituye: lo aprovecha.",
     sencillo: [
       "Es la cajita con números que hay junto a la puerta de la cámara o en el cuadro eléctrico. Hace de termostato: si la cámara se calienta, pone en marcha el frío.",
       "Ese aparato ya sabe casi todo lo que interesa: la temperatura, si la puerta está abierta, si el compresor está trabajando y si hay alguna alarma.",
-      "Lo único que le falta es contárselo a alguien que no esté delante. De eso se ocupa Gradiox.",
+      "Lo único que le falta es contárselo a alguien que no esté delante. De eso se ocupa Centiox.",
     ],
     tecnico: [
       "La mayoría de controladores de frío comercial e industrial tienen un puerto serie RS-485 y hablan Modbus RTU; los más recientes, Modbus TCP por Ethernet.",
@@ -32,18 +32,18 @@ export const PASOS: Tema[] = [
   {
     id: "pasarela",
     titulo: "Se pone una pasarela a su lado",
-    corto: "Los controladores no saben usar internet. La pasarela es de Gradiox y va de una de dos maneras, la que mejor encaje en cada instalación: un aparato pequeño, del tamaño de un router, o un programa en un ordenador de la planta. Se conecta a los equipos y les pregunta cada pocos segundos cómo están.",
+    corto: "Los controladores no saben usar internet. La pasarela es de Centiox y va de una de dos maneras, la que mejor encaje en cada instalación: un aparato pequeño, del tamaño de un router, o un programa en un ordenador de la planta. Se conecta a los equipos y les pregunta cada pocos segundos cómo están.",
     sencillo: [
-      "Piensa en ella como en un mensajero. Los controladores no saben usar internet; la pasarela sí. Les pregunta la temperatura y lo demás, y lleva la respuesta a Gradiox.",
+      "Piensa en ella como en un mensajero. Los controladores no saben usar internet; la pasarela sí. Les pregunta la temperatura y lo demás, y lleva la respuesta a Centiox.",
       "Como aparato es una caja pequeña sin pantalla, con dos conexiones: un cable hacia los controladores y otro hacia internet. Como programa, va en un ordenador de la planta que ya esté siempre encendido en la misma red. Donde no hay internet por cable puede llevar una tarjeta de móvil.",
-      "Una sola pasarela atiende a muchas cámaras. La pone Gradiox, hace lo mismo en las dos formas y no hay que tocarla.",
-      "Hace falta casi siempre, porque los controladores solo hablan por su cable, dentro de la sala de máquinas. No hace falta cuando los equipos ya envían sus datos a la nube de su fabricante, o cuando el cliente ya tiene un sistema que los publica: entonces Gradiox los recoge de ahí.",
+      "Una sola pasarela atiende a muchas cámaras. La pone Centiox, hace lo mismo en las dos formas y no hay que tocarla.",
+      "Hace falta casi siempre, porque los controladores solo hablan por su cable, dentro de la sala de máquinas. No hace falta cuando los equipos ya envían sus datos a la nube de su fabricante, o cuando el cliente ya tiene un sistema que los publica: entonces Centiox los recoge de ahí.",
     ],
     tecnico: [
-      "Es un ordenador industrial comprado, con marcado CE, puertos RS-485 y Ethernet, y 4G opcional, montado en carril DIN. El programa que lleva dentro es de Gradiox.",
+      "Es un ordenador industrial comprado, con marcado CE, puertos RS-485 y Ethernet, y 4G opcional, montado en carril DIN. El programa que lleva dentro es de Centiox.",
       "Sondea cada equipo por Modbus con la ficha de su modelo y entrega las lecturas por HTTPS.",
       "Guarda en disco lo que no ha podido entregar y lo envía en orden, por tandas, cuando vuelve la conexión.",
-      "Siempre es el mismo modelo, puesto y mantenido por Gradiox: así todas las instalaciones son iguales, se actualizan a la vez y se cambia una por otra si falla.",
+      "Siempre es el mismo modelo, puesto y mantenido por Centiox: así todas las instalaciones son iguales, se actualizan a la vez y se cambia una por otra si falla.",
     ],
     hoy: "El programa de la pasarela está hecho y probado. El modelo de aparato se elige después de ver los equipos de la primera instalación.",
   },
@@ -65,10 +65,10 @@ export const PASOS: Tema[] = [
   },
   {
     id: "nube",
-    titulo: "Gradiox lo guarda y lo vigila",
-    corto: "Todo llega a los servidores de Gradiox, que guardan cada lectura y la comparan con lo que debería ser.",
+    titulo: "Centiox lo guarda y lo vigila",
+    corto: "Todo llega a los servidores de Centiox, que guardan cada lectura y la comparan con lo que debería ser.",
     sencillo: [
-      "Gradiox apunta cada lectura con su hora, como un cuaderno que nunca se pierde y que nadie tiene que rellenar a mano.",
+      "Centiox apunta cada lectura con su hora, como un cuaderno que nunca se pierde y que nadie tiene que rellenar a mano.",
       "A la vez comprueba si todo está en orden: que la temperatura no suba de lo debido, que una puerta no lleve demasiado tiempo abierta, que el compresor no esté parado cuando hace falta.",
       "También se da cuenta si una pasarela deja de entregar, para avisar de que se ha quedado sin noticias.",
     ],
@@ -82,7 +82,7 @@ export const PASOS: Tema[] = [
   {
     id: "avisos",
     titulo: "Si algo va mal, avisa",
-    corto: "Cuando una cámara se sale de lo normal, Gradiox avisa a quien esté de guardia, antes de que se estropee el género.",
+    corto: "Cuando una cámara se sale de lo normal, Centiox avisa a quien esté de guardia, antes de que se estropee el género.",
     sencillo: [
       "El aviso llega al móvil y dice qué pasa, dónde y desde cuándo. Quien lo recibe marca que se ocupa, y los demás lo ven.",
       "Si nadie responde, vuelve a avisar y sube al siguiente responsable.",
@@ -97,7 +97,7 @@ export const PASOS: Tema[] = [
   {
     id: "pantalla",
     titulo: "Tú lo ves en el móvil o en el ordenador",
-    corto: "Abres Gradiox y ves todas las cámaras de un vistazo: cuáles van bien, cuáles piden atención y qué ha pasado mientras no mirabas.",
+    corto: "Abres Centiox y ves todas las cámaras de un vistazo: cuáles van bien, cuáles piden atención y qué ha pasado mientras no mirabas.",
     sencillo: [
       "No hay que instalar nada raro: se entra desde el navegador, con usuario y contraseña, desde cualquier sitio.",
       "Además de ver el estado, deja hechos los registros de temperatura y los informes, que antes se apuntaban a mano.",
@@ -115,7 +115,7 @@ export const PREGUNTAS: Tema[] = [
   {
     id: "marcas",
     titulo: "¿Vale para los equipos que ya tengo?",
-    corto: "Sí, sean de la marca que sean. Gradiox tiene una ficha por modelo de controlador que le dice dónde está cada dato.",
+    corto: "Sí, sean de la marca que sean. Centiox tiene una ficha por modelo de controlador que le dice dónde está cada dato.",
     sencillo: [
       "Cada fabricante guarda los datos a su manera, como si cada uno hablase un idioma. La ficha es el diccionario de ese modelo.",
       "Se escribe una vez, a partir del manual del fabricante, y sirve para todos los clientes que tengan ese modelo.",
@@ -140,20 +140,20 @@ export const PREGUNTAS: Tema[] = [
       "Tres niveles: 0 lectura, 1 orden con confirmación, 2 automático con límites por equipo.",
       "Toda escritura comprueba el rango permitido y vuelve a leer el valor para confirmar que se ha aplicado.",
     ],
-    hoy: "Gradiox está en el primer nivel. La escritura de consigna está probada solo en el banco de pruebas.",
+    hoy: "Centiox está en el primer nivel. La escritura de consigna está probada solo en el banco de pruebas.",
   },
   {
     id: "seguridad",
     titulo: "¿Es seguro?",
     corto: "La pasarela solo habla hacia fuera, cada una con su clave, y los datos de cada empresa están separados de los de las demás.",
     sencillo: [
-      "Nadie de fuera puede entrar a la red de la empresa a través de Gradiox, porque la pasarela no acepta llamadas: solo las hace.",
+      "Nadie de fuera puede entrar a la red de la empresa a través de Centiox, porque la pasarela no acepta llamadas: solo las hace.",
       "Cada empresa ve solo lo suyo. Una empresa no puede ver las cámaras de otra.",
-      "Mientras Gradiox solo mira, lo peor que puede pasar si falla es quedarse sin datos un rato. La instalación sigue funcionando igual, con su controlador de siempre.",
+      "Mientras Centiox solo mira, lo peor que puede pasar si falla es quedarse sin datos un rato. La instalación sigue funcionando igual, con su controlador de siempre.",
     ],
     tecnico: [
       "Conexiones salientes cifradas, clave por pasarela y entrada cerrada por defecto si no hay clave configurada.",
-      "El control del frío sigue siendo local: Gradiox no está en el lazo de regulación.",
+      "El control del frío sigue siendo local: Centiox no está en el lazo de regulación.",
     ],
     hoy: "Hecho lo primero. La clave por pasarela y la separación por empresa están en el plan, antes del primer piloto.",
   },
@@ -162,7 +162,7 @@ export const PREGUNTAS: Tema[] = [
 export const PALABRAS: [string, string][] = [
   ["Servicio", "Cada punto de frío que se vigila: una cámara, un obrador, un muelle."],
   ["Controlador", "El aparato con pantalla que ya tiene cada cámara. Decide cuándo arranca el frío."],
-  ["Pasarela", "Lo que Gradiox pone junto a los equipos para leerlos y llevar sus datos a internet: un aparato nuestro o un programa en un ordenador de la planta."],
+  ["Pasarela", "Lo que Centiox pone junto a los equipos para leerlos y llevar sus datos a internet: un aparato nuestro o un programa en un ordenador de la planta."],
   ["Consigna", "La temperatura que se le pide a la cámara. Por ejemplo, 20 bajo cero."],
   ["Desescarche", "El rato en que la cámara se quita el hielo. La temperatura sube un poco y es normal."],
   ["Compresor", "El motor que produce el frío. Es lo que más luz gasta."],
@@ -228,7 +228,7 @@ export const CONEXIONES: (Tema & { estado: EstadoConexion })[] = [
     corto: "El idioma de los contadores: luz, agua y energía.",
     sencillo: [
       "Los contadores de electricidad, agua o calor suelen hablar M-Bus. Leerlos permite saber cuánta luz gasta de verdad cada parte de la instalación.",
-      "Hoy Gradiox estima el gasto con el precio de la luz; con un contador conectado dejaría de ser una estimación.",
+      "Hoy Centiox estima el gasto con el precio de la luz; con un contador conectado dejaría de ser una estimación.",
     ],
     tecnico: [
       "Bus de dos hilos para lectura de contadores (norma EN 13757), con variante inalámbrica. Muchos contadores eléctricos ofrecen también Modbus.",
@@ -242,7 +242,7 @@ export const CONEXIONES: (Tema & { estado: EstadoConexion })[] = [
     corto: "El idioma de los edificios: climatización y gestión centralizada.",
     sencillo: [
       "Los edificios grandes tienen un sistema que gobierna la climatización, la ventilación y la luz. Ese sistema suele hablar BACnet.",
-      "Si un cliente tiene el frío integrado ahí, Gradiox se conecta a ese sistema en lugar de a cada aparato.",
+      "Si un cliente tiene el frío integrado ahí, Centiox se conecta a ese sistema en lugar de a cada aparato.",
     ],
     tecnico: ["BACnet/IP por red y BACnet MS/TP por RS-485. Los datos se exponen como objetos con propiedades, no como direcciones."],
     hoy: "Sin hacer. Se hará cuando un cliente lo necesite.",
@@ -263,7 +263,7 @@ export const CONEXIONES: (Tema & { estado: EstadoConexion })[] = [
     corto: "Una forma de mandar mensajes por internet que usan muchos aparatos modernos.",
     sencillo: [
       "No es un idioma de controladores, sino un servicio de mensajería: los aparatos publican sus datos y quien quiere los recibe.",
-      "Hay sensores y pasarelas de otros fabricantes que ya envían así sus datos. Gradiox podrá escucharlos sin poner nada más.",
+      "Hay sensores y pasarelas de otros fabricantes que ya envían así sus datos. Centiox podrá escucharlos sin poner nada más.",
     ],
     tecnico: [
       "Publicación y suscripción sobre una conexión saliente cifrada. Es también el canal previsto para enviar órdenes a la pasarela, porque la mantiene alcanzable sin abrir puertos.",
@@ -274,9 +274,9 @@ export const CONEXIONES: (Tema & { estado: EstadoConexion })[] = [
     id: "apis",
     titulo: "Nubes de los fabricantes",
     estado: "pedido",
-    corto: "Cuando los equipos ya envían sus datos a la nube de su marca, Gradiox los recoge de allí.",
+    corto: "Cuando los equipos ya envían sus datos a la nube de su marca, Centiox los recoge de allí.",
     sencillo: [
-      "Algunos fabricantes ya tienen su propia aplicación, y sus equipos mandan los datos allí. En ese caso no hace falta pasarela: Gradiox se los pide a esa nube.",
+      "Algunos fabricantes ya tienen su propia aplicación, y sus equipos mandan los datos allí. En ese caso no hace falta pasarela: Centiox se los pide a esa nube.",
       "Depende de que el fabricante lo permita y de las condiciones que ponga.",
     ],
     tecnico: ["Integración de nube a nube mediante la API del fabricante, con las credenciales del cliente. Cada una es un desarrollo propio."],

@@ -125,7 +125,7 @@ export default function Sistema() {
           <h1>Comprobaciones</h1>
           <p className="gx-vivo">
             <span className={`gx-punto vivo${r.mal ? " error" : r.mirar ? " aviso" : ""}`} />
-            Si Gradiox está leyendo y avisando como debe · comprobado a las {new Date(ahora).toLocaleTimeString("es-ES")}
+            Si Centiox está leyendo y avisando como debe · comprobado a las {new Date(ahora).toLocaleTimeString("es-ES")}
           </p>
         </div>
       </header>
@@ -134,7 +134,7 @@ export default function Sistema() {
         <div className="gx-patron">
           <section className="gx-tarjeta realce gx-foco" aria-label="Lo primero">
             <span className="gx-chip">{titular}</span>
-            <p className="titular">{foco ? foco.titulo : "Gradiox lee y avisa como debe"}</p>
+            <p className="titular">{foco ? foco.titulo : "Centiox lee y avisa como debe"}</p>
             <p className="detalle">{foco ? foco.detalle : "Todas las comprobaciones están bien."}</p>
             {foco?.href && <Link href={foco.href} className="gx-boton">Ver cómo arreglarlo</Link>}
           </section>

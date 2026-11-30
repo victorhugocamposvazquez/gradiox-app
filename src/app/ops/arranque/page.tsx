@@ -158,7 +158,7 @@ export default function Arranque() {
         <section className="gx-tarjeta gx-pila" style={{ gap: 10 }}>
           <div>
             <h2>Por qué no hace falta estudiar semanas a cada cliente</h2>
-            <p className="gx-sub">Una cámara obedece a la física. Lo que pierde, lo que enfría y lo que gasta se puede calcular y medir en horas. Gradiox lo hace en tres pasos, cada uno más fino que el anterior.</p>
+            <p className="gx-sub">Una cámara obedece a la física. Lo que pierde, lo que enfría y lo que gasta se puede calcular y medir en horas. Centiox lo hace en tres pasos, cada uno más fino que el anterior.</p>
           </div>
           <ol className="gx-datos-pasos">
             <li>
@@ -264,7 +264,7 @@ export default function Arranque() {
               ))}
             </ul>
           )}
-          {cmp && cmp.avisos.length === 0 && <p className="gx-nota">Se porta como se espera de una cámara con esta ficha. A partir de aquí, esta huella es su referencia: si un día cambia, Gradiox avisa de que ya no se porta como cuando se midió.</p>}
+          {cmp && cmp.avisos.length === 0 && <p className="gx-nota">Se porta como se espera de una cámara con esta ficha. A partir de aquí, esta huella es su referencia: si un día cambia, Centiox avisa de que ya no se porta como cuando se midió.</p>}
           {cmp && cmp.avisos.some((a) => a.clave === "pierde" || a.clave === "enfria") && <p className="gx-nota">El primer día este desvío puede ser una avería o un dato de la ficha mal puesto. El técnico lo mira una vez: si la ficha estaba mal, se corrige abajo; si la cámara está bien así, su huella medida queda como referencia y el aviso desaparece.</p>}
         </section>
 
@@ -374,7 +374,7 @@ export default function Arranque() {
           <details className="gx-arr-detalle">
             <summary>Cómo es la prueba de arranque y por qué es segura</summary>
             <ul>
-              <li>Gradiox no para ni arranca el compresor. Solo cambia la consigna: la sube como mucho 2,5 °C y la devuelve. Quien para y arranca es el regulador de la cámara, con todas sus protecciones.</li>
+              <li>Centiox no para ni arranca el compresor. Solo cambia la consigna: la sube como mucho 2,5 °C y la devuelve. Quien para y arranca es el regulador de la cámara, con todas sus protecciones.</li>
               <li>Nunca sube a menos de 2 °C del límite del género. Si no hay ese sitio, la prueba no se ofrece.</li>
               <li>Solo empieza con las seis comprobaciones cumplidas, el nombre de quien da el permiso y su casilla marcada. Dura {MINUTOS_TOTAL} minutos como mucho.</li>
               <li>Se para sola, devolviendo la consigna, si se abre la puerta más de un minuto, empieza un desescarche, salta una alarma, faltan lecturas un minuto o la temperatura pasa del tope.</li>

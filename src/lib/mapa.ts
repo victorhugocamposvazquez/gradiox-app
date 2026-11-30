@@ -1,4 +1,4 @@
-// El mapa de Gradiox: qué está programado y dónde se ve, qué solo está dibujado,
+// El mapa de Centiox: qué está programado y dónde se ve, qué solo está dibujado,
 // qué solo está escrito en el plan y qué espera a datos de fuera. Es la cabecera
 // de la Hoja de ruta (/ops/plan). Al terminar algo, se mueve aquí de grupo en el
 // mismo cambio, igual que su tarea en plan.ts.
@@ -17,7 +17,7 @@ export type Sitio = { que: string; donde: string; ruta?: string; funciona: Funci
 export const PROGRAMADO: { grupo: string; sub: string; sitios: Sitio[] }[] = [
   {
     grupo: "Panel interno (ops)",
-    sub: "Lo que usa Gradiox. Menú de la izquierda; en el móvil, la barra de abajo.",
+    sub: "Lo que usa Centiox. Menú de la izquierda; en el móvil, la barra de abajo.",
     sitios: [
       { que: "Inicio: lo que pide atención y los clientes", donde: "Inicio", ruta: "/ops", funciona: "real" },
       { que: "Clientes y alta de un cliente en siete pasos", donde: "Clientes", ruta: "/ops/clientes", funciona: "real" },
@@ -53,11 +53,11 @@ export const PROGRAMADO: { grupo: string; sub: string; sitios: Sitio[] }[] = [
 
 /** Solo dibujado: está en una maqueta, no en gradiox.com. */
 export const SOLO_MAQUETA: { que: string; detalle: string }[] = [
-  { que: "Servicios como zona propia de la instalación", detalle: "Cada cámara con quién la gobierna ahora y lo que Gradiox le ha hecho. Hoy las cámaras están en Preparar › Cámaras y visita." },
+  { que: "Servicios como zona propia de la instalación", detalle: "Cada cámara con quién la gobierna ahora y lo que Centiox le ha hecho. Hoy las cámaras están en Preparar › Cámaras y visita." },
   { que: "Rendimiento con números y la pantalla de cada compresor", detalle: "Con números de ejemplo. No hay ninguno calculado de verdad." },
   { que: "Actividad de los planes", detalle: "Ahora mismo, hecho hoy, lo siguiente; activar, pausar y «Parar los planes que ajustan»." },
-  { que: "Inicio con cuatro preguntas", detalle: "¿Va todo bien? ¿Gastan lo que deberían? ¿Qué está haciendo Gradiox? ¿Qué falta por hacer?" },
-  { que: "«Cómo funciona Gradiox» interno", detalle: "Zonas, objetivos, catálogo de planes y lo que se pide a cada instalación." },
+  { que: "Inicio con cuatro preguntas", detalle: "¿Va todo bien? ¿Gastan lo que deberían? ¿Qué está haciendo Centiox? ¿Qué falta por hacer?" },
+  { que: "«Cómo funciona Centiox» interno", detalle: "Zonas, objetivos, catálogo de planes y lo que se pide a cada instalación." },
   { que: "Mandar las instrucciones de conexión al técnico", detalle: "Por WhatsApp o copiando el texto, desde la conexión de la instalación." },
 ];
 
@@ -68,8 +68,8 @@ export const SOLO_PLAN: { que: string; detalle: string }[] = [
   { que: "Ajustes que ahorran: condensación y aspiración flotantes", detalle: "Con línea base medida antes de activarlos y días de control." },
   { que: "Modo automático y guardia en la pasarela", detalle: "Si se cae internet, el autómata vuelve solo a las consignas del frigorista. Hoy no existe esa vuelta atrás: hay que hacerla antes de ajustar solo." },
   { que: "Analizadores de red leídos directamente por la pasarela", detalle: "Hoy la pasarela solo lee el autómata por OPC UA." },
-  { que: "Avisos con la app cerrada", detalle: "Notificaciones al móvil aunque no se tenga Gradiox abierto." },
-  { que: "Gradiox para muchas empresas", detalle: "Datos separados por cliente y una clave propia para cada pasarela, antes del primer piloto." },
+  { que: "Avisos con la app cerrada", detalle: "Notificaciones al móvil aunque no se tenga Centiox abierto." },
+  { que: "Centiox para muchas empresas", detalle: "Datos separados por cliente y una clave propia para cada pasarela, antes del primer piloto." },
 ];
 
 /** Espera a algo de fuera: datos de la planta, de RGV o tu visto bueno. */

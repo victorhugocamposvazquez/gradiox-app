@@ -1,5 +1,5 @@
 // La ficha técnica de una instalación: qué gobierna el frío, cómo se conecta
-// Gradiox, con qué permiso y qué señales se leen. Es lo que cambia de un
+// Centiox, con qué permiso y qué señales se leen. Es lo que cambia de un
 // cliente a otro. No guarda contraseñas: solo si el acceso está pedido o creado.
 
 import { EQUIPOS_MEDIDA, type IdEquipoMedida } from "../cop/equipos";
@@ -36,11 +36,11 @@ export const PERMISOS = { "": "Sin hablar", leer: "Solo leer", ordenes: "Leer y 
 export type Permiso = keyof typeof PERMISOS;
 
 /** Dónde corre la pasarela en esta instalación. Se elige en cada una: no es igual para todos. */
-export const SOPORTES = { "": "Sin decidir", aparato: "Un aparato de Gradiox (lo ponemos nosotros)", ordenador: "Un ordenador del cliente (programa instalado)" } as const;
+export const SOPORTES = { "": "Sin decidir", aparato: "Un aparato de Centiox (lo ponemos nosotros)", ordenador: "Un ordenador del cliente (programa instalado)" } as const;
 export type Soporte = keyof typeof SOPORTES;
 /** Cómo se nombra la pasarela en una frase, según lo elegido. */
 export const fraseSoporte = (s: Soporte | string | undefined, ordenador = "un ordenador de la planta") =>
-  s === "aparato" ? "un aparato de Gradiox puesto en la planta" : s === "ordenador" ? `un programa de Gradiox instalado en ${ordenador}` : `un programa de Gradiox, que va en un aparato nuestro o en ${ordenador}`;
+  s === "aparato" ? "un aparato de Centiox puesto en la planta" : s === "ordenador" ? `un programa de Centiox instalado en ${ordenador}` : `un programa de Centiox, que va en un aparato nuestro o en ${ordenador}`;
 
 export const ENCHUFAR = { "": "Sin preguntar", si: "Sí", no: "No" } as const;
 export type Enchufar = keyof typeof ENCHUFAR;
@@ -79,13 +79,13 @@ export const CAMPOS_COMENTARIO = {
   via: "Vía de conexión (protocolo)",
   direccion: "Dirección del servidor o del equipo",
   acceso: "Cómo se entra (autenticación)",
-  usuario: "Usuario de solo lectura para Gradiox",
+  usuario: "Usuario de solo lectura para Centiox",
   senales: "Variables (señales)",
   documentos: "Documentos",
   automata: "Autómata (PLC)",
   cpu: "Modelo exacto de la CPU y versión (firmware)",
   programador: "Persona de contacto (quien programa el autómata)",
-  permiso: "Qué podrá hacer Gradiox (permisos)",
+  permiso: "Qué podrá hacer Centiox (permisos)",
   enchufar: "Conectar un equipo a la red de control",
   internet: "Salida a internet",
   informatica: "Quién lleva la informática",
@@ -285,14 +285,14 @@ export function faltaTecnica(i: Instalacion): FaltaTecnica[] {
     if (i.puntos.length === 0) falta("Apuntar las cámaras y sus controladores", "camaras");
     else if (sin) falta(`Marca y modelo del controlador de ${sin === 1 ? "una cámara" : `${sin} cámaras`}`, "camaras");
   }
-  if (!t.via) falta("Por qué vía se conecta Gradiox (protocolo)", "via");
+  if (!t.via) falta("Por qué vía se conecta Centiox (protocolo)", "via");
   if ((t.via === "opcua" || t.via === "modbus-tcp") && !t.direccion) falta(t.via === "opcua" ? "Dirección del servidor (endpoint OPC UA)" : "Dirección del equipo en la red (IP y puerto)", "direccion");
   if (t.via === "opcua") {
     if (!t.acceso) falta("Cómo se entra (autenticación): usuario, certificado o abierto", "acceso");
-    if (t.acceso !== "abierto" && t.usuario !== "creado") falta(t.usuario === "pedido" ? "Que creen el usuario de solo lectura para Gradiox (ya pedido)" : "Pedir un usuario de solo lectura para Gradiox", "usuario");
+    if (t.acceso !== "abierto" && t.usuario !== "creado") falta(t.usuario === "pedido" ? "Que creen el usuario de solo lectura para Centiox (ya pedido)" : "Pedir un usuario de solo lectura para Centiox", "usuario");
     if (t.senales.length === 0) falta("Lista de señales (variables) que se pueden leer", "senales");
   }
-  if (!t.permiso) falta("Si Gradiox solo lee o también da órdenes", "permiso");
+  if (!t.permiso) falta("Si Centiox solo lee o también da órdenes", "permiso");
   if (!t.enchufar) falta("Si se puede enchufar el aparato a la red de los equipos (red de control)", "enchufar");
   if (!i.internet) falta("Si hay internet en la sala", "internet");
   return lista;
@@ -302,9 +302,9 @@ export function faltaTecnica(i: Instalacion): FaltaTecnica[] {
 export function fraseConexion(i: Instalacion): string {
   const t = i.tecnica;
   const automata = i.automata ? ` ${i.automata}` : "";
-  if (t.via === "opcua") return `Gradiox lee del autómata${automata} por OPC UA, por la red de la planta.`;
-  if (t.via === "modbus-rtu") return "Gradiox lee de cada controlador por Modbus, con un cable de dos hilos.";
-  if (t.via === "modbus-tcp") return "Gradiox lee de los equipos por Modbus, por la red de la planta.";
+  if (t.via === "opcua") return `Centiox lee del autómata${automata} por OPC UA, por la red de la planta.`;
+  if (t.via === "modbus-rtu") return "Centiox lee de cada controlador por Modbus, con un cable de dos hilos.";
+  if (t.via === "modbus-tcp") return "Centiox lee de los equipos por Modbus, por la red de la planta.";
   if (t.via === "otra") return "La conexión es especial: está explicada en las notas.";
   if (t.gobierno === "automata" || t.gobierno === "mixto") return `Hay un autómata${automata} que lo gobierna. Falta decidir por dónde se lee.`;
   if (t.gobierno === "controladores") return "Hay un controlador en cada cámara. Falta decidir por dónde se leen.";

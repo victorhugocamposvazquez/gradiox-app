@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-export const metadata = { title: "Automatización · Gradiox" };
+export const metadata = { title: "Automatización · Centiox" };
 
 const REGLAS = "https://github.com/victorhugocamposvazquez/gradiox-app/blob/main/docs/rendimiento.md";
 const VARIANTE_HOY: Record<EstadoHoy, "bien" | "aviso" | "outline"> = { hecho: "bien", simulado: "aviso", pendiente: "outline" };
@@ -42,7 +42,7 @@ function Nivel({ n }: { n: NivelAuto }) {
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
         <div className="grid gap-6 md:grid-cols-2">
-          <Bloque titulo="Qué hace Gradiox" items={n.hace}>
+          <Bloque titulo="Qué hace Centiox" items={n.hace}>
             <p className="m-0 text-sm text-muted-foreground">{n.noHace}</p>
           </Bloque>
           <Bloque titulo="Qué consigue el cliente" items={n.consigue}>
@@ -56,7 +56,7 @@ function Nivel({ n }: { n: NivelAuto }) {
           <div className="grid gap-6 md:grid-cols-2">
             <Bloque titulo="Datos" items={n.datos} />
             <Bloque titulo="En el autómata" items={n.automata} />
-            <Bloque titulo="En Gradiox (software)" items={n.software} />
+            <Bloque titulo="En Centiox (software)" items={n.software} />
             <Bloque titulo="Papeles y permisos" items={n.papeles} />
           </div>
           <p className="m-0 text-sm text-muted-foreground">Primero se mira si la instalación ya lo tiene y si el autómata lo lee (ficha técnica, apartado 6). Lo normal es que sí: entonces no cuesta nada. El coste solo cuenta si falta.</p>
@@ -86,7 +86,7 @@ function Nivel({ n }: { n: NivelAuto }) {
         <div className="flex flex-col gap-3">
           <h4 className="m-0 text-xs font-semibold tracking-wide text-muted-foreground uppercase">Quién hace qué</h4>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {([["Gradiox", n.quien.gradiox], ["Instalador (RGV)", n.quien.instalador], ["Cliente", n.quien.cliente], ["Hugo", n.quien.hugo]] as const).map(([q, l]) => (
+            {([["Centiox", n.quien.gradiox], ["Instalador (RGV)", n.quien.instalador], ["Cliente", n.quien.cliente], ["Hugo", n.quien.hugo]] as const).map(([q, l]) => (
               <div key={q} className="rounded-md border p-3">
                 <p className="m-0 mb-1 text-sm font-medium">{q}</p>
                 <ul className="m-0 flex list-disc flex-col gap-0.5 pl-4 text-sm text-muted-foreground">
@@ -155,7 +155,7 @@ export default function Automatizacion() {
         <div className="min-w-0">
           <h1 className="m-0 text-2xl font-semibold">Automatización</h1>
           <p className="m-0 mt-1 max-w-3xl text-sm text-muted-foreground">
-            Cómo pasa Gradiox de mirar una instalación a ajustarla solo para gastar menos, en cinco niveles. En cada uno: qué hace, qué consigue el cliente, qué hace falta, cuánto cuesta y tarda, quién hace qué, riesgos y garantías, y en qué punto está hoy.
+            Cómo pasa Centiox de mirar una instalación a ajustarla solo para gastar menos, en cinco niveles. En cada uno: qué hace, qué consigue el cliente, qué hace falta, cuánto cuesta y tarda, quién hace qué, riesgos y garantías, y en qué punto está hoy.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

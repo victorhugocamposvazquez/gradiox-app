@@ -49,7 +49,7 @@ export default function Avisos() {
     const url = URL.createObjectURL(new Blob([`\ufeff${filas.join("\r\n")}`], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = `gradiox-avisos-${horas === 24 ? "24h" : "7dias"}.csv`;
+    a.download = `centiox-avisos-${horas === 24 ? "24h" : "7dias"}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -143,7 +143,7 @@ export default function Avisos() {
       <div className="gx-pila">
         {/* Dicho claro mientras no exista: nadie recibe nada si la app está cerrada. */}
         <section className="gx-tarjeta" role="note" aria-label="Cómo llegan las alarmas">
-          <p className="gx-nota" style={{ margin: 0 }}><strong>Hoy las alarmas solo se ven con la app abierta.</strong> Gradiox todavía no manda notificaciones, SMS ni llamadas: si nadie mira la app, nadie se entera. Mientras tanto, deja Avisos o la pantalla de pared abiertos donde alguien los vea.</p>
+          <p className="gx-nota" style={{ margin: 0 }}><strong>Hoy las alarmas solo se ven con la app abierta.</strong> Centiox todavía no manda notificaciones, SMS ni llamadas: si nadie mira la app, nadie se entera. Mientras tanto, deja Avisos o la pantalla de pared abiertos donde alguien los vea.</p>
         </section>
         <div className="gx-patron">
           {nueva ? (

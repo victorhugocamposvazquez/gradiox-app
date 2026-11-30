@@ -9,7 +9,7 @@ const CABECERAS = { "Cache-Control": "no-store" };
 const limpio = (v: unknown, largo: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, largo) : "");
 
 /**
- * Mis datos: el propio nombre y el nombre de la empresa. El equipo de Gradiox
+ * Mis datos: el propio nombre y el nombre de la empresa. El equipo de Centiox
  * los guarda en los ajustes; el usuario de un cliente cambia su nombre en su
  * acceso y el de la empresa en la ficha del cliente (lo ven todos los de esa
  * empresa y el panel interno, con un apunte en el historial de la ficha).

@@ -14,7 +14,7 @@ export function VisitasSoporte() {
       .catch(() => setVisitas([]));
   }, []);
   if (visitas === null) return <p className="gx-vacio">Cargando…</p>;
-  if (!visitas.length) return <p className="gx-vacio">Soporte de Gradiox no ha entrado nunca a ver tu app.</p>;
+  if (!visitas.length) return <p className="gx-vacio">Soporte de Centiox no ha entrado nunca a ver tu app.</p>;
   return (
     <ul className="gx-lista gx-compro">
       {visitas.map((v) => (

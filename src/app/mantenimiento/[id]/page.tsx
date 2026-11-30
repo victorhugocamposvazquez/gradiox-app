@@ -87,7 +87,7 @@ export default function FichaDeEquipo() {
               {ficha.notas && <p className="gx-nota">{ficha.notas}</p>}
             </>
           )}
-          <p className="gx-nota">Estos datos los escribe quien conoce la instalación y se guardan en este dispositivo. Gradiox no los trae puestos.</p>
+          <p className="gx-nota">Estos datos los escribe quien conoce la instalación y se guardan en este dispositivo. Centiox no los trae puestos.</p>
         </section>
 
         <div className="gx-pila">

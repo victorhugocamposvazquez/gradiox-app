@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { FUNCIONES } from "@/lib/seguridad";
 
-export const metadata = { title: "Qué hace Gradiox · Gradiox" };
+export const metadata = { title: "Qué hace Centiox · Centiox" };
 
 export default function Funciones() {
   const reales = FUNCIONES.filter((f) => f.estado === "real");
@@ -24,7 +24,7 @@ export default function Funciones() {
       </Link>
       <header className="gx-cabecera">
         <div>
-          <h1>Qué hace Gradiox</h1>
+          <h1>Qué hace Centiox</h1>
           <p className="gx-sub">Cada función de la app, y si ya trabaja con tu instalación o todavía se enseña con datos de ejemplo.</p>
         </div>
       </header>

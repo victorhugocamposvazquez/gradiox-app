@@ -66,7 +66,7 @@ function TarjetaCamara({ c, estado, hacer, ocupado, irAOrdenes }: { c: CamaraVis
       <div className="gx-fila">
         <div>
           <h2>{c.nombre}</h2>
-          <p className="gx-sub">Ahora a {grados(c.temperatura)}{c.techo !== undefined && <> · Gradiox no la deja pasar de {grados(c.techo)}</>}</p>
+          <p className="gx-sub">Ahora a {grados(c.temperatura)}{c.techo !== undefined && <> · Centiox no la deja pasar de {grados(c.techo)}</>}</p>
         </div>
         {c.activa ? <Badge variant="bien">Actuación en marcha</Badge> : p ? <Badge variant="acento">Ahorraría {euros(p.eurosAno)} al año</Badge> : <Badge variant="secondary">{c.falta ? "Faltan datos" : "Sin propuesta"}</Badge>}
       </div>
@@ -107,7 +107,7 @@ function TarjetaCamara({ c, estado, hacer, ocupado, irAOrdenes }: { c: CamaraVis
           </dl>
           {!c.activa && c.faltanEscribibles.length > 0 && (
             <div className="gx-act-paso">
-              <p className="m-0 text-[13px] text-muted-foreground">Para aplicarla, Gradiox tiene que tener permiso para cambiar estas tres consignas, cada una entre sus límites ({grados(c.suelo)} y {grados(c.techo)}). El programa de la planta no escribe nada que se salga de ahí.</p>
+              <p className="m-0 text-[13px] text-muted-foreground">Para aplicarla, Centiox tiene que tener permiso para cambiar estas tres consignas, cada una entre sus límites ({grados(c.suelo)} y {grados(c.techo)}). El programa de la planta no escribe nada que se salga de ahí.</p>
               <Button variant="outline" size="sm" disabled={ocupado} onClick={() => hacer({ accion: "permitir", camara: c.clave })}><ShieldCheck aria-hidden="true" /> Permitir estas tres consignas</Button>
             </div>
           )}
@@ -116,7 +116,7 @@ function TarjetaCamara({ c, estado, hacer, ocupado, irAOrdenes }: { c: CamaraVis
           {puedeAplicar && !confirma && <div><Button size="sm" disabled={ocupado} onClick={() => setConfirma(true)}>Aplicar la propuesta</Button></div>}
           {puedeAplicar && confirma && (
             <div className="gx-act-paso confirma" role="alertdialog" aria-label="Confirmar la actuación">
-              <p><strong>Se van a cambiar las consignas de {c.nombre} en {estado.simulado ? "el PLC simulado" : "el PLC de la planta"}.</strong> Se puede deshacer con un botón, y si la temperatura se queda en {grados(c.techo)} Gradiox las devuelve solo.</p>
+              <p><strong>Se van a cambiar las consignas de {c.nombre} en {estado.simulado ? "el PLC simulado" : "el PLC de la planta"}.</strong> Se puede deshacer con un botón, y si la temperatura se queda en {grados(c.techo)} Centiox las devuelve solo.</p>
               <div className="gx-fila" style={{ justifyContent: "flex-start" }}>
                 <Button size="sm" disabled={ocupado} onClick={() => { setConfirma(false); hacer({ accion: "aplicar", camara: c.clave }); }}>Sí, aplicar</Button>
                 <Button variant="outline" size="sm" onClick={() => setConfirma(false)}>Ahora no</Button>
@@ -184,7 +184,7 @@ function EditorTarifa({ tarifa, guardar, ocupado }: { tarifa: Tarifa; guardar: (
   );
 }
 
-/** Ahorro de una instalación: lo que Gradiox propone cambiar en cada cámara para gastar menos, lo que ha cambiado ya y lo que se ha ahorrado de verdad. */
+/** Ahorro de una instalación: lo que Centiox propone cambiar en cada cámara para gastar menos, lo que ha cambiado ya y lo que se ha ahorrado de verdad. */
 export function Ahorro({ id, irAOrdenes }: { id: string; irAOrdenes: () => void }) {
   const [estado, setEstado] = useState<EstadoActua | null>(null);
   const [fallo, setFallo] = useState("");
@@ -218,12 +218,12 @@ export function Ahorro({ id, irAOrdenes }: { id: string; irAOrdenes: () => void 
         <section className="gx-tarjeta gx-pila" style={{ gap: 10 }}>
           <div>
             <h2>Primera actuación: enfriar cuando la luz es barata</h2>
-            <p className="gx-sub">El autómata ya tiene una consigna distinta para las horas punta, llanas y valle de cada cámara. Casi siempre están las tres iguales. Gradiox calcula las tres que menos cuestan sin que el género se caliente.</p>
+            <p className="gx-sub">El autómata ya tiene una consigna distinta para las horas punta, llanas y valle de cada cámara. Casi siempre están las tres iguales. Centiox calcula las tres que menos cuestan sin que el género se caliente.</p>
           </div>
           <ol className="gx-datos-pasos gx-act-pasos">
             <li><strong>Calcula</strong><p>Con el volumen, el frío que le llega y la tarifa, prueba todas las combinaciones de consignas en pasos de medio grado y se queda con la más barata que cumple los límites. Son cuentas de calor, no una caja negra.</p></li>
             <li><strong>Propone y tú decides</strong><p>Enseña el antes y el después, y el ahorro en euros. No cambia nada hasta que alguien pulsa «Aplicar». La orden viaja con la doble llave: encendida aquí y permitida en la planta.</p></li>
-            <li><strong>Vigila</strong><p>Cada cámara tiene un límite que sale del género, de sus alarmas y de lo que anote el técnico. Si la temperatura se queda un cuarto de hora en el límite, o lo pasa de largo, Gradiox devuelve las consignas solo. También se deshace con un botón.</p></li>
+            <li><strong>Vigila</strong><p>Cada cámara tiene un límite que sale del género, de sus alarmas y de lo que anote el técnico. Si la temperatura se queda un cuarto de hora en el límite, o lo pasa de largo, Centiox devuelve las consignas solo. También se deshace con un botón.</p></li>
             <li><strong>Mide</strong><p>Compara las horas que el frío estuvo en marcha antes y después, tramo a tramo, y dice el ahorro de verdad. Si no coincide con lo previsto, se ve.</p></li>
           </ol>
         </section>

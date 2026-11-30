@@ -440,7 +440,7 @@ export function PantallaHistoricos({ api = "/api/historicos", conDemo = true, fi
           </section>
         ) : rango && (
           <>
-{fija ? <LoQueHaPasado resumen={resumen} puntuales={separado.puntuales} medidas={separado.medidas.map((v) => metas.get(v)?.nombre ?? v)} metas={metas} alVer={ver} alDescargar={() => resumen && descargar(`gradiox ${origen.nombre} ordenes ${diaIso(rango.desde)}`, csvEjecutado(resumen.ejecutado))} /> : (
+{fija ? <LoQueHaPasado resumen={resumen} puntuales={separado.puntuales} medidas={separado.medidas.map((v) => metas.get(v)?.nombre ?? v)} metas={metas} alVer={ver} alDescargar={() => resumen && descargar(`centiox ${origen.nombre} ordenes ${diaIso(rango.desde)}`, csvEjecutado(resumen.ejecutado))} /> : (
             <section className="gx-tarjeta gx-pila" style={{ gap: 10 }} aria-busy={!resumen}>
               <div className="gx-fila">
                 <div>
@@ -486,14 +486,14 @@ export function PantallaHistoricos({ api = "/api/historicos", conDemo = true, fi
               )}
               {sinAnterior && lista.length > 0 && <p className="gx-nota">{faltaAnterior} De momento solo sale lo que lleva el periodo subiendo o bajando.</p>}
               {resumen && !sinAnterior && cubierto < 0.9 && <p className="gx-nota">Del periodo anterior hay datos de menos tiempo (un {porciento(cubierto)} del de este), así que las veces se comparan al mismo ritmo.</p>}
-              <p className="gx-nota">Gradiox señala lo que cambia, no si es bueno o malo: eso depende de qué mida cada dato. Sirve para mirar a tiempo un equipo que arranca más veces, una temperatura que se va yendo o una máquina que trabaja más horas que antes.</p>
+              <p className="gx-nota">Centiox señala lo que cambia, no si es bueno o malo: eso depende de qué mida cada dato. Sirve para mirar a tiempo un equipo que arranca más veces, una temperatura que se va yendo o una máquina que trabaja más horas que antes.</p>
             </section>
             )}
 
             <section className="gx-tarjeta gx-pila" style={{ gap: 12 }} ref={grafica} aria-busy={!serie}>
               <div className="gx-fila gx-his-cabeza">
                 <ElegirVariable variables={usadas ?? origen.variables} elegida={meta} alElegir={setElegida} />
-                <button type="button" className="gx-boton secundario" disabled={!serie || !meta || !serie.actual.length} onClick={() => serie && meta && descargar(`gradiox ${origen.nombre} ${meta.grupo} ${meta.nombre} ${diaIso(rango.desde)}`, csvLecturas(meta, serie.actual))}>
+                <button type="button" className="gx-boton secundario" disabled={!serie || !meta || !serie.actual.length} onClick={() => serie && meta && descargar(`centiox ${origen.nombre} ${meta.grupo} ${meta.nombre} ${diaIso(rango.desde)}`, csvLecturas(meta, serie.actual))}>
                   <Download size={17} aria-hidden="true" /> Descargar
                 </button>
               </div>
@@ -532,7 +532,7 @@ export function PantallaHistoricos({ api = "/api/historicos", conDemo = true, fi
                   <p className="gx-sub">Cada orden que se ha dado a la instalación: qué, cuándo, quién y cómo quedó</p>
                 </div>
                 {ejecutado.length > 0 && (
-                  <button type="button" className="gx-boton secundario" onClick={() => descargar(`gradiox ${origen.nombre} ordenes ${diaIso(rango.desde)}`, csvEjecutado(ejecutado))}>
+                  <button type="button" className="gx-boton secundario" onClick={() => descargar(`centiox ${origen.nombre} ordenes ${diaIso(rango.desde)}`, csvEjecutado(ejecutado))}>
                     <Download size={17} aria-hidden="true" /> Descargar
                   </button>
                 )}

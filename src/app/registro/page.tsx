@@ -29,7 +29,7 @@ export default function Registro() {
     const url = URL.createObjectURL(new Blob([`﻿${csv}`], { type: "text/csv;charset=utf-8" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = `gradiox-${camara.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")}-${dias[0]?.fecha ?? "registro"}.csv`;
+    a.download = `centiox-${camara.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")}-${dias[0]?.fecha ?? "registro"}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };

@@ -1,4 +1,4 @@
-// Las visitas de soporte: cada vez que alguien de Gradiox entra desde el panel
+// Las visitas de soporte: cada vez que alguien de Centiox entra desde el panel
 // a ver la app como la ve un cliente, queda apuntado con su motivo. El cliente
 // puede ver la lista desde su app.
 

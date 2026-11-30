@@ -9,7 +9,7 @@ import { useDemo } from "@/lib/store";
 
 export const ICONOS: Record<TipoNoti, LucideIcon> = { alarma: TriangleAlert, conexion: WifiOff, fallo: ClipboardList, orden: Cpu, aviso: Info, recuperado: CircleCheck };
 
-/** Vigila los cambios mientras Gradiox está abierto y los convierte en notificaciones. */
+/** Vigila los cambios mientras Centiox está abierto y los convierte en notificaciones. */
 export function Vigia() {
   const { ahora, ajustes, fallos, preferencias, refuerzos, anotar, marcarLeidas, ordenar, quitarRefuerzo } = useDemo();
   const previa = useRef<Foto | null>(null);
@@ -37,7 +37,7 @@ export function Vigia() {
     if (!interrumpen.length) return;
     setEmergente({ n: interrumpen[0], mas: interrumpen.length - 1 });
     if (preferencias.sonido && interrumpen.some((n) => n.tipo === "alarma" || n.tipo === "conexion")) pitar();
-    // Con Gradiox a la vista basta el aviso en pantalla; el del sistema es para cuando está detrás.
+    // Con Centiox a la vista basta el aviso en pantalla; el del sistema es para cuando está detrás.
     if (document.visibilityState === "hidden") for (const n of interrumpen) void mostrar(n);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ahora]);
