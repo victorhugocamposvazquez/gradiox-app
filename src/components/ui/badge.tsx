@@ -17,7 +17,7 @@ const badgeVariants = cva(
           "border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         link: "text-primary underline-offset-4 [a&]:hover:underline",
-        // Estados de Gradiox: fondo suave y texto del color del estado.
+        // Estados de Centiox: fondo suave y texto del color del estado.
         bien: "bg-bien-fondo text-bien",
         aviso: "bg-aviso-fondo text-aviso",
         mal: "bg-mal-fondo text-mal",

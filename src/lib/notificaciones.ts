@@ -1,6 +1,6 @@
 // Notificaciones: lo que cambia de un momento al siguiente. Se compara una «foto»
 // de la instalación con la anterior y cada cambio importante da una notificación.
-// Hoy la comparación se hace en el navegador, mientras Gradiox está abierto. Con
+// Hoy la comparación se hace en el navegador, mientras Centiox está abierto. Con
 // un servidor que vigile, esta misma función serviría para avisar con la app cerrada.
 
 import { ORDENES, fallosAhora, type FalloTipico } from "./fallos";

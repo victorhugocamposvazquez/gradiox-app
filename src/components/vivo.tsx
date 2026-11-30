@@ -103,7 +103,7 @@ export function SinUbicaciones({ titulo }: { titulo: string }) {
       <header className="gx-cabecera"><div><h1>{titulo}</h1></div></header>
       <section className="gx-tarjeta gx-pila" style={{ gap: 8 }}>
         <h2>Todavía no hay ninguna instalación conectada</h2>
-        <p className="gx-sub" style={{ margin: 0 }}>En cuanto Gradiox conecte la pasarela de tu instalación, sus cámaras aparecen aquí con su temperatura en directo. Si crees que debería verse ya, avisa a Gradiox.</p>
+        <p className="gx-sub" style={{ margin: 0 }}>En cuanto Centiox conecte la pasarela de tu instalación, sus cámaras aparecen aquí con su temperatura en directo. Si crees que debería verse ya, avisa a Centiox.</p>
       </section>
     </>
   );

@@ -1,4 +1,4 @@
-// Una actuación: Gradiox cambia las tres consignas de una cámara para ahorrar.
+// Una actuación: Centiox cambia las tres consignas de una cámara para ahorrar.
 // Queda apuntado qué cambió, cuánto esperaba ahorrar y, después, cuánto se ve
 // en las horas de marcha de verdad. Se puede deshacer con un botón, y se
 // deshace sola si la temperatura se queda en el límite.

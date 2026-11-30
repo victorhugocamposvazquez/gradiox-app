@@ -98,9 +98,9 @@ export function Armazon({ children }: { children: ReactNode }) {
   const mudos = estados.filter((e) => e === "sindatos").length;
   const cortes = ajustes.cortes ?? {};
   const caidos = cortes[PASARELA.id] !== undefined ? AUTOMATAS.length + 1 : AUTOMATAS.filter((a) => cortes[a.id] !== undefined).length;
-  // La pestaña del navegador también avisa, por si Gradiox está en segundo plano.
+  // La pestaña del navegador también avisa, por si Centiox está en segundo plano.
   useEffect(() => {
-    const titulo = alarmas ? `(${alarmas}) Alarma · Gradiox` : mudos ? `(${mudos}) Sin datos · Gradiox` : "Gradiox";
+    const titulo = alarmas ? `(${alarmas}) Alarma · Centiox` : mudos ? `(${mudos}) Sin datos · Centiox` : "Centiox";
     if (document.title !== titulo) document.title = titulo;
   }, [alarmas, mudos, ahora, ruta]);
   const globo = (href: string) =>
@@ -167,7 +167,7 @@ export function Armazon({ children }: { children: ReactNode }) {
           <main className="gx-principal">
           <div className="gx-arriba">
             <BotonMenu aviso={atrasadas + caidos} />
-            <Link href="/" className="gx-arriba-marca" aria-label="Gradiox, inicio">
+            <Link href="/" className="gx-arriba-marca" aria-label="Centiox, inicio">
               <Marca size={24} />
             </Link>
             <Buscador />
@@ -251,7 +251,7 @@ export function Armazon({ children }: { children: ReactNode }) {
                           <>
                             <small>Demostración</small>
                             <ul>{filaDemo}</ul>
-                            <small>Ejemplos de la lista · solo los ve el equipo de Gradiox</small>
+                            <small>Ejemplos de la lista · solo los ve el equipo de Centiox</small>
                             <ul>
                               {NAVES.map((n, i) => {
                                 if (!n.ejemplo) return null;
@@ -289,7 +289,7 @@ export function Armazon({ children }: { children: ReactNode }) {
                     {sinLeer > 0 && <button type="button" className="gx-boton-enlace" onClick={() => marcarLeidas()}>Marcar todo como leído</button>}
                   </div>
                   {notis.length === 0 ? (
-                    <p className="gx-nota">Ninguna desde que abriste Gradiox.</p>
+                    <p className="gx-nota">Ninguna desde que abriste Centiox.</p>
                   ) : (
                     <ul>
                       {notis.slice(0, 6).map((n) => (
@@ -351,7 +351,7 @@ function Lado({ ruta, elemento, demo, salir, tema }: { ruta: string; elemento: (
   return (
     <Sidebar>
       <SidebarHeader className="px-3 pt-3">
-        <Link href="/" className="flex items-center px-1" aria-label="Gradiox, inicio">
+        <Link href="/" className="flex items-center px-1" aria-label="Centiox, inicio">
           <Marca size={24} />
         </Link>
       </SidebarHeader>

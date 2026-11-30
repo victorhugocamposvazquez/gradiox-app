@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Web } from "./web";
 
-const TITULO = "Gradiox · El sistema de optimización de refrigeración que necesitas";
-const DESCRIPCION = "Gradiox controla el frío, optimiza el consumo energético y se anticipa a los problemas. Menos averías, menos pérdidas y más ahorro. Demostración con datos simulados.";
+const TITULO = "Centiox · El sistema de optimización de refrigeración que necesitas";
+const DESCRIPCION = "Centiox controla el frío, optimiza el consumo energético y se anticipa a los problemas. Menos averías, menos pérdidas y más ahorro. Demostración con datos simulados.";
 export const metadata: Metadata = {
   title: TITULO,
   description: DESCRIPCION,

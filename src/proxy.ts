@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { GALLETA, GALLETA_OPS, credenciales, credencialesOps, leerSesion, sesionValida } from "@/lib/sesion";
 
 // Hay dos zonas con entradas distintas. La app (lo que ve el cliente) usa una sesión;
-// el panel interno de Gradiox, bajo /ops, usa otra, con su propio usuario.
+// el panel interno de Centiox, bajo /ops, usa otra, con su propio usuario.
 export async function proxy(peticion: NextRequest) {
   const { pathname, search } = peticion.nextUrl;
 

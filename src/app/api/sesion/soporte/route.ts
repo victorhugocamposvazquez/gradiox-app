@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { quienEs } from "@/accesos/quien";
 import { visitasSoporte } from "@/clientes/soporte";
 
-/** Las veces que soporte de Gradiox ha entrado a ver la app de este cliente, para que el propio cliente lo pueda comprobar. */
+/** Las veces que soporte de Centiox ha entrado a ver la app de este cliente, para que el propio cliente lo pueda comprobar. */
 export async function GET(peticion: Request) {
   const cabeceras = { "Cache-Control": "no-store" };
   const q = await quienEs(peticion).catch(() => null);

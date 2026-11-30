@@ -1,4 +1,4 @@
-// Órdenes de Gradiox al PLC a través de la pasarela. Van con doble llave: se
+// Órdenes de Centiox al PLC a través de la pasarela. Van con doble llave: se
 // activan para la instalación en el panel y, además, en el propio programa, en
 // la planta. Solo se puede cambiar lo que está en la lista de variables que se
 // pueden escribir, dentro de sus límites, y cada orden queda apuntada.

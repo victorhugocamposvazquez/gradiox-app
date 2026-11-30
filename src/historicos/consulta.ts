@@ -60,7 +60,7 @@ function metas(p: Pasarela, leidas: { v: string; clase: MetaVariable["clase"] }[
   });
 }
 
-/** Quién puede ver qué instalación. Sin filtro, todas (el panel interno y el equipo de Gradiox). */
+/** Quién puede ver qué instalación. Sin filtro, todas (el panel interno y el equipo de Centiox). */
 export type Filtro = (p: Pasarela) => boolean;
 const todas: Filtro = () => true;
 

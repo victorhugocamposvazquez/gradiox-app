@@ -75,7 +75,7 @@ export function NaveVisita({ ficha, inst, fotosNave: f }: { ficha: ReturnType<ty
         )}
       </Seccion>
 
-      <Seccion titulo="La sala y el sitio del aparato" descripcion="Internet, quién lleva la informática y el autómata, y dónde iría el aparato de Gradiox.">
+      <Seccion titulo="La sala y el sitio del aparato" descripcion="Internet, quién lleva la informática y el autómata, y dónde iría el aparato de Centiox.">
         <div className={FORMULARIO}>
           <Lista<Internet> rotulo="Internet en la sala de los controladores" valor={inst.internet} opciones={INTERNET} alCambiar={(v) => instalacion(inst, { internet: v })} />
           <Campo rotulo="Cobertura del móvil en ese sitio" valor={inst.cobertura} alCambiar={(v) => instalacion(inst, { cobertura: v })} placeholder="Rayas y compañía" maxLength={240} />
@@ -92,7 +92,7 @@ export function NaveVisita({ ficha, inst, fotosNave: f }: { ficha: ReturnType<ty
       <Collapsible defaultOpen={abiertoAparato} className="group/aparato rounded-lg border bg-card shadow-xs">
         <CollapsibleTrigger className="flex w-full cursor-pointer items-start gap-3 rounded-lg border-0 bg-transparent px-4 py-4 text-left text-foreground">
           <span className="flex min-w-0 flex-1 flex-col gap-1">
-            <span className="text-sm font-semibold">El aparato de Gradiox</span>
+            <span className="text-sm font-semibold">El aparato de Centiox</span>
             <span className="text-[13px] text-muted-foreground">{inst.tecnica.soporte === "ordenador" ? "Va como programa en un ordenador del cliente: aquí solo hace falta su identificador" : "Se rellena cuando se pide y se instala"}</span>
           </span>
           <ChevronDown className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/aparato:rotate-180" aria-hidden="true" />

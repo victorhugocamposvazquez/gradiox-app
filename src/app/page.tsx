@@ -177,7 +177,7 @@ export default function Hoy() {
             <section className="gx-tarjeta">
               <div className="gx-fila"><h2>Notificaciones</h2><Link href="/notificaciones" className="gx-enlace">{sinLeer ? `${sinLeer} sin leer` : "Ver todas"}</Link></div>
               {notis.length === 0 ? (
-                <p className="gx-vacio">Ninguna desde que abriste Gradiox.</p>
+                <p className="gx-vacio">Ninguna desde que abriste Centiox.</p>
               ) : (
                 <ul className="gx-tareas compacta">
                   {notis.slice(0, 3).map((n) => (

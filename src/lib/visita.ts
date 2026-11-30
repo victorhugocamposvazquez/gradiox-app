@@ -1,5 +1,5 @@
 // Guía para visitar a un cliente sin ser técnico: qué es el aparato de
-// Gradiox, qué mirar, qué fotografiar y qué preguntar.
+// Centiox, qué mirar, qué fotografiar y qué preguntar.
 
 import type { Tema } from "./ayuda";
 
@@ -45,7 +45,7 @@ export const PASOS_VISITA: Tema[] = [
       "Pregunta cuál les preocupa más y cuál ha dado problemas.",
     ],
     tecnico: [
-      "Cada cámara será un Servicio en Gradiox, con ese mismo nombre y sus límites de temperatura.",
+      "Cada cámara será un Servicio en Centiox, con ese mismo nombre y sus límites de temperatura.",
       "El número de cámaras y la distancia entre ellas deciden cuántas pasarelas hacen falta.",
     ],
     hoy: "Lista de cámaras con nombre, contenido y temperatura.",
@@ -83,7 +83,7 @@ export const PASOS_VISITA: Tema[] = [
   {
     id: "automata",
     titulo: "Pregunta si hay un autómata",
-    corto: "En instalaciones grandes, un ordenador industrial llamado autómata gobierna todas las cámaras desde el cuadro eléctrico. Si lo hay, Gradiox lee de él y no de cada controlador.",
+    corto: "En instalaciones grandes, un ordenador industrial llamado autómata gobierna todas las cámaras desde el cuadro eléctrico. Si lo hay, Centiox lee de él y no de cada controlador.",
     sencillo: [
       "Pregunta al técnico: «¿hay un autómata que lo gobierne todo?». Si dice que sí, pide que te lo enseñe y hazle una foto de frente sin tocar nada.",
       "Apunta la marca y el modelo que pone en su frontal. Por ejemplo, en un Siemens S7-1500 pone algo como «CPU 1513».",
@@ -149,7 +149,7 @@ export const PASOS_VISITA: Tema[] = [
     corto: "Deja la ficha del cliente completa en «Clientes» y avisa a Claude el mismo día. Con eso se identifican los modelos, se elige el aparato y se prepara la propuesta.",
     sencillo: [
       "Da de alta al cliente en «Clientes» y apunta allí sus datos, sus cámaras y las fotos. Puedes hacerlo durante la visita, desde el móvil.",
-      "Avisa en el hilo de Gradiox de que la ficha está lista. Si alguna foto no se ha podido subir, mándala por el hilo.",
+      "Avisa en el hilo de Centiox de que la ficha está lista. Si alguna foto no se ha podido subir, mándala por el hilo.",
       "No prometas fechas ni precios en la visita. Di que en unos días tendrán una propuesta.",
     ],
     tecnico: ["Con modelo y fotos se busca el manual, se escribe la ficha del equipo y se confirma si se puede leer por cable o hacen falta sondas."],
@@ -161,7 +161,7 @@ export const ROTULOS_VISITA = { sencillo: "Qué hacer", tecnico: "Por qué impor
 
 /** Lo que suele preguntar el cliente en la visita, con una respuesta corta y cierta. */
 export const RESPUESTAS: { pregunta: string; respuesta: string }[] = [
-  { pregunta: "¿Hay que cambiar mis equipos?", respuesta: "No. Gradiox se conecta a los controladores o al autómata que ya tiene." },
+  { pregunta: "¿Hay que cambiar mis equipos?", respuesta: "No. Centiox se conecta a los controladores o al autómata que ya tiene." },
   { pregunta: "¿Y si vuestro aparato se estropea?", respuesta: "Sus cámaras siguen funcionando exactamente igual, con su controlador de siempre. Solo dejaríamos de ver los datos hasta cambiarlo." },
   { pregunta: "¿Podéis cambiar algo en mi instalación?", respuesta: "Al principio no: solo lee. Más adelante, y solo si usted quiere, podrá hacer ajustes con su permiso." },
   { pregunta: "¿Entra alguien en mi red?", respuesta: "No. El aparato solo llama hacia fuera, como cuando usted abre una página web. Y puede ir con su propia tarjeta de móvil, sin tocar su red." },
@@ -217,7 +217,7 @@ export const PASOS_CONEXION: Tema[] = [
     corto: "Pide permiso al técnico para conectar tu portátil a la red del autómata y pregúntale tres cosas: la dirección del autómata, si pide usuario y qué dirección libre puedes usar tú.",
     sencillo: [
       "«¿Cuál es la dirección del autómata y el puerto del OPC UA?». Lo normal es algo como 50.50.0.1 y el puerto 4840.",
-      "«¿Pide usuario y contraseña?». Lo ideal es que cree un usuario solo para Gradiox que solo pueda leer. La contraseña la escribe él o la apuntas en el programa, nunca en un chat.",
+      "«¿Pide usuario y contraseña?». Lo ideal es que cree un usuario solo para Centiox que solo pueda leer. La contraseña la escribe él o la apuntas en el programa, nunca en un chat.",
       "«¿Qué dirección puedo poner a mi portátil sin chocar con nada?». Por ejemplo 50.50.0.200.",
       "Dile que hoy solo vamos a leer. No se cambia ningún valor del autómata.",
     ],
@@ -234,7 +234,7 @@ export const PASOS_CONEXION: Tema[] = [
     sencillo: [
       "Enchufa el cable al punto de red que te diga el técnico (un switch del cuadro o el propio autómata).",
       "En el Mac: Ajustes, Red, Ethernet, Detalles, TCP/IP, «Manualmente». Pon la dirección que te dio y máscara 255.255.255.0. Deja «Router» vacío.",
-      "La red del autómata no tiene internet: conecta a la vez el portátil al wifi o a los datos del móvil. Sin internet lee igual, pero no llega nada a Gradiox ni las órdenes del panel.",
+      "La red del autómata no tiene internet: conecta a la vez el portátil al wifi o a los datos del móvil. Sin internet lee igual, pero no llega nada a Centiox ni las órdenes del panel.",
       "En la página del programa, «Conexión»: «PLC de verdad», la dirección del autómata, usuario y contraseña si los hay, y «Guardar y conectar».",
       "Si no conecta, la tarjeta «PLC» dice por qué en una frase. Lo más habitual: el OPC UA sin activar o el portátil en otra red.",
       "Si dice que el autómata no se fía del certificado: «Abrir la carpeta de datos», carpeta «certificado», y dale al técnico el archivo gradiox-pasarela.pem en el pendrive. Él lo acepta en TIA Portal.",
@@ -255,7 +255,7 @@ export const PASOS_CONEXION: Tema[] = [
       "Pregunta si hay alguna medida de consumo eléctrico o de puertas abiertas: hoy no la tenemos.",
     ],
     tecnico: [
-      "La lista elegida y la búsqueda completa se guardan en el portátil y, con token, se proponen a Gradiox para aceptarlas en el panel.",
+      "La lista elegida y la búsqueda completa se guardan en el portátil y, con token, se proponen a Centiox para aceptarlas en el panel.",
       "Las palabras de alarma por bits que el panel del operador lee por dirección absoluta no tienen nombre en OPC UA: el programador tiene que publicarlas con nombre.",
     ],
     hoy: "Lo que falte de la lista, qué es cada variable dudosa y si hay consumo o puertas.",
@@ -280,7 +280,7 @@ export const PASOS_CONEXION: Tema[] = [
       "Copia gradiox-pasarela-windows.zip en el pendrive y descomprímelo en el ordenador de la planta. Windows puede avisar porque el programa no lleva firma comprada: «Más información», «Ejecutar de todas formas».",
       "Conexión: la dirección del autómata, el token de la pasarela del cliente y marca «Abrirse solo al encender el ordenador».",
       "Deja sin marcar «Permitir órdenes de Gradiox».",
-      "Comprueba que el ordenador tiene internet por su otra tarjeta de red: arriba debe decir que entrega a Gradiox.",
+      "Comprueba que el ordenador tiene internet por su otra tarjeta de red: arriba debe decir que entrega a Centiox.",
     ],
     tecnico: [
       "El programa solo llama hacia fuera por HTTPS (puerto 443) y guarda en disco lo que no pueda entregar.",
@@ -296,7 +296,7 @@ export const PASOS_CONEXION: Tema[] = [
       "Pregunta al técnico si queda todo como estaba. Hoy no se escribe nada en el autómata.",
       "Desenchufa tu portátil y vuelve a poner su red en automático (DHCP) para tener internet.",
       "Con internet, en «Instalaciones», abre la instalación y mira que la puesta en marcha diga «Leyendo». Lo elegido en el programa llega solo.",
-      "Escribe en el hilo de Gradiox lo que salió y manda las fotos que no hayas subido.",
+      "Escribe en el hilo de Centiox lo que salió y manda las fotos que no hayas subido.",
     ],
     tecnico: ["Dar órdenes al autómata requiere que el programador abra variables concretas como escribibles y el visto bueno del cliente. Va en otra visita."],
     hoy: "«Leyendo» en la puesta en marcha del panel y aviso a Claude.",

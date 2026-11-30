@@ -12,10 +12,10 @@ import { useDemo } from "@/lib/store";
 
 const ORDEN: TipoNoti[] = ["alarma", "conexion", "fallo", "orden", "aviso", "recuperado"];
 const ESTADO_PERMISO: Record<Permiso, { chip: string; clase: string; texto: string }> = {
-  granted: { chip: "Activadas", clase: "correcto", texto: "Este dispositivo enseña las notificaciones de Gradiox aunque estés en otra pestaña o en otra app." },
+  granted: { chip: "Activadas", clase: "correcto", texto: "Este dispositivo enseña las notificaciones de Centiox aunque estés en otra pestaña o en otra app." },
   default: { chip: "Sin activar", clase: "neutro", texto: "Actívalas para que el ordenador o el móvil te avisen aunque estés en otra pestaña o en otra app." },
-  denied: { chip: "Bloqueadas", clase: "aviso", texto: "El navegador las tiene bloqueadas para Gradiox. Se cambia en los permisos del sitio, junto a la dirección." },
-  sinsoporte: { chip: "No disponibles", clase: "neutro", texto: "Este navegador no enseña notificaciones. En iPhone, añade antes Gradiox a la pantalla de inicio desde el menú de compartir." },
+  denied: { chip: "Bloqueadas", clase: "aviso", texto: "El navegador las tiene bloqueadas para Centiox. Se cambia en los permisos del sitio, junto a la dirección." },
+  sinsoporte: { chip: "No disponibles", clase: "neutro", texto: "Este navegador no enseña notificaciones. En iPhone, añade antes Centiox a la pantalla de inicio desde el menú de compartir." },
 };
 
 export default function Notificaciones() {
@@ -34,7 +34,7 @@ export default function Notificaciones() {
     return hoy ? hora(t) : `${d.toLocaleDateString("es-ES", { day: "numeric", month: "short" })}, ${hora(t)}`;
   };
   const probar = async () => {
-    const ok = await mostrar({ id: `prueba:${Date.now()}`, titulo: "Prueba de Gradiox", texto: "Así llegan las notificaciones a este dispositivo.", href: "/notificaciones" });
+    const ok = await mostrar({ id: `prueba:${Date.now()}`, titulo: "Prueba de Centiox", texto: "Así llegan las notificaciones a este dispositivo.", href: "/notificaciones" });
     setPrueba(ok ? "Enviada. Si no la ves, mira el modo No molestar del dispositivo." : "No se ha podido enviar desde este navegador.");
   };
   const info = ESTADO_PERMISO[estado];
@@ -68,7 +68,7 @@ export default function Notificaciones() {
           </div>
           {notis.length === 0 ? (
             <p className="gx-vacio">
-              Aún no ha pasado nada desde que abriste Gradiox. Para ver cómo llega una, <Link href="/conexiones" className="gx-enlace">corta una conexión de prueba</Link>.
+              Aún no ha pasado nada desde que abriste Centiox. Para ver cómo llega una, <Link href="/conexiones" className="gx-enlace">corta una conexión de prueba</Link>.
             </p>
           ) : (
             <>
@@ -120,7 +120,7 @@ export default function Notificaciones() {
           <label className="gx-campo" style={{ maxWidth: 280 }}>Minutos de espera antes de pasar al siguiente
             <input type="number" min={1} max={120} step={1} inputMode="numeric" value={esperaMin} onChange={(e) => cambiarEspera(Number(e.target.value))} />
           </label>
-          <p className="gx-nota">Simulado: Gradiox enseña en Avisos a quién le tocaría cada alarma, pero hoy no manda ningún SMS ni hace ninguna llamada. Para eso hace falta un servidor y un servicio de mensajes.</p>
+          <p className="gx-nota">Simulado: Centiox enseña en Avisos a quién le tocaría cada alarma, pero hoy no manda ningún SMS ni hace ninguna llamada. Para eso hace falta un servidor y un servicio de mensajes.</p>
         </section>
       ) : (
         <div className="gx-pila">
@@ -140,7 +140,7 @@ export default function Notificaciones() {
             </div>
             {prueba && <p className="gx-nota" role="status" style={{ marginTop: 10 }}>{prueba}</p>}
             <p className="gx-nota" style={{ marginTop: 14 }}>
-              Hoy Gradiox vigila desde este navegador, así que avisa mientras esté abierto, aunque sea en segundo plano. Con la app cerrada del todo aún no llega nada: para eso hace falta un servidor que vigile.
+              Hoy Centiox vigila desde este navegador, así que avisa mientras esté abierto, aunque sea en segundo plano. Con la app cerrada del todo aún no llega nada: para eso hace falta un servidor que vigile.
             </p>
           </section>
 

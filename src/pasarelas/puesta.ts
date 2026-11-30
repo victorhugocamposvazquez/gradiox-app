@@ -49,15 +49,15 @@ export function pasosPuesta(p: Pasarela, lecturas: UltimaLectura[], ordenes: Ord
   const callado = c ? ahora - c.t > CALLADO_MS : false;
   const pasos: Paso[] = [];
 
-  // 1. El programa habla con Gradiox.
+  // 1. El programa habla con Centiox.
   if (token !== "vale") {
-    pasos.push({ id: "programa", titulo: "El programa entrega a Gradiox", detalle: `El token está ${token === "anulado" ? "anulado" : "caducado"}. Saca un código de conexión y escríbelo en la pasarela, paso «Vinculación».`, hecho: false, aviso: true, donde: "aqui", accion: "token" });
+    pasos.push({ id: "programa", titulo: "El programa entrega a Centiox", detalle: `El token está ${token === "anulado" ? "anulado" : "caducado"}. Saca un código de conexión y escríbelo en la pasarela, paso «Vinculación».`, hecho: false, aviso: true, donde: "aqui", accion: "token" });
   } else if (!c) {
     pasos.push({ id: "programa", titulo: "Instalar la pasarela y vincularla", detalle: "Abre la pasarela en el ordenador de la planta. Saca aquí un código de conexión y escríbelo en el paso «Vinculación» (con versiones anteriores de la pasarela, usa el token).", hecho: false, donde: "programa", accion: "token" });
   } else if (callado) {
-    pasos.push({ id: "programa", titulo: "El programa entrega a Gradiox", detalle: `No da noticias desde hace ${hace(ahora - c.t)}: está cerrado, el ordenador apagado o sin internet. Con cable directo al PLC, el ordenador necesita además wifi o datos para llegar a Gradiox.`, hecho: false, aviso: true, donde: "programa" });
+    pasos.push({ id: "programa", titulo: "El programa entrega a Centiox", detalle: `No da noticias desde hace ${hace(ahora - c.t)}: está cerrado, el ordenador apagado o sin internet. Con cable directo al PLC, el ordenador necesita además wifi o datos para llegar a Centiox.`, hecho: false, aviso: true, donde: "programa" });
   } else {
-    pasos.push({ id: "programa", titulo: "El programa entrega a Gradiox", detalle: `Versión ${c.programa}, último contacto hace menos de ${Math.max(1, Math.ceil((ahora - c.t) / 60_000))} min.`, hecho: true, donde: "programa" });
+    pasos.push({ id: "programa", titulo: "El programa entrega a Centiox", detalle: `Versión ${c.programa}, último contacto hace menos de ${Math.max(1, Math.ceil((ahora - c.t) / 60_000))} min.`, hecho: true, donde: "programa" });
   }
 
   // 2. El programa llega al PLC de verdad.

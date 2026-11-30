@@ -137,7 +137,7 @@ describe("aplicar, deshacer y vigilar", () => {
     await a.contactar(p.id, { ...p.contacto!, estado: { ...p.contacto!.estado, ordenes: false } });
     await expect(aplicar(a, await leer(), C, AHORA)).rejects.toThrow(/Permitir órdenes/);
   });
-  it("deshacer devuelve las consignas que Gradiox dejó y respeta las que alguien cambió a mano", async () => {
+  it("deshacer devuelve las consignas que Centiox dejó y respeta las que alguien cambió a mano", async () => {
     const { a, leer } = await lista();
     const act = await aplicar(a, await leer(), C, AHORA);
     const id = (await leer()).id;

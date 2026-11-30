@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { EQUIPOS_MEDIDA, IDS_EQUIPO } from "@/cop/equipos";
 import { CALIDAD, ESCALERA, INDICADORES, NIVELES, TRES_NUMEROS, type Calidad } from "@/cop/indicadores";
 
-export const metadata = { title: "Rendimiento (COP) · Gradiox" };
+export const metadata = { title: "Rendimiento (COP) · Centiox" };
 
 const CHIP_CALIDAD: Record<Calidad, string> = { medido: "correcto", calculado: "", estimado: "aviso" };
 
@@ -53,7 +53,7 @@ export default function Rendimiento() {
             ))}
           </dl>
           <p className="gx-sub">
-            La distancia entre el real y el esperado es lo que se pierde por el <strong>estado del equipo</strong> (suciedad, desgaste, aire en el circuito). La distancia entre el esperado y el alcanzable es lo que se pierde por las <strong>consignas</strong>, y eso es lo que Gradiox puede ajustar.
+            La distancia entre el real y el esperado es lo que se pierde por el <strong>estado del equipo</strong> (suciedad, desgaste, aire en el circuito). La distancia entre el esperado y el alcanzable es lo que se pierde por las <strong>consignas</strong>, y eso es lo que Centiox puede ajustar.
           </p>
         </section>
 
@@ -93,7 +93,7 @@ export default function Rendimiento() {
 
         <section className="gx-tarjeta" aria-labelledby="rd-escalera">
           <h2 id="rd-escalera" className="gx-titulo-seccion">Qué dato desbloquea qué</h2>
-          <p className="gx-sub">Gradiox empieza con lo que ya lee el autómata y gana precisión con cada dato que se añade, en este orden.</p>
+          <p className="gx-sub">Centiox empieza con lo que ya lee el autómata y gana precisión con cada dato que se añade, en este orden.</p>
           <ol className="gx-pila">
             {ESCALERA.map((e) => (
               <li key={e.dato}>

@@ -36,7 +36,7 @@ export default function Demostracion() {
         <section className="gx-tarjeta gx-pila" style={{ gap: 12 }}>
           <div>
             <h2>Una avería contada paso a paso</h2>
-            <p className="gx-sub">Se para un compresor y se ve qué hace Gradiox en cada pantalla, hasta que queda arreglado.</p>
+            <p className="gx-sub">Se para un compresor y se ve qué hace Centiox en cada pantalla, hasta que queda arreglado.</p>
           </div>
           <span className="gx-acciones" style={{ marginTop: 0 }}>
             <button type="button" className="gx-boton" disabled={paso !== null} onClick={empezar}>

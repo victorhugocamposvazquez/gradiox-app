@@ -221,7 +221,7 @@ describe("ficha técnica de una instalación", () => {
       tecnica: { ...tecnicaVacia(), gobierno: "automata" as const, cpu: "CPU 1513", via: "opcua" as const, direccion: "192.168.0.10", acceso: "usuario" as const, usuario: "creado" as const, permiso: "leer" as const, enchufar: "si" as const, senales: senalesDeTexto("Camara1_Temperatura") },
     };
     expect(faltaTecnica(completa)).toEqual([]);
-    expect(fraseConexion(completa)).toBe("Gradiox lee del autómata Siemens S7-1500 por OPC UA, por la red de la planta.");
+    expect(fraseConexion(completa)).toBe("Centiox lee del autómata Siemens S7-1500 por OPC UA, por la red de la planta.");
 
     const sueltos = { ...vacia, internet: "movil" as const, puntos: [{ ...puntoVacio(), nombre: "Cámara 1" }], tecnica: { ...tecnicaVacia(), gobierno: "controladores" as const, via: "modbus-rtu" as const, permiso: "leer" as const, enchufar: "si" as const } };
     expect(faltaTecnica(sueltos).map((f) => f.campo)).toEqual(["camaras"]);

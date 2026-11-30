@@ -5,7 +5,7 @@ import { ListaVisita } from "@/components/lista-visita";
 import { MasInfo } from "@/components/mas-info";
 import { CABLES, COSTES, PASOS_VISITA, RESPUESTAS, ROTULOS_VISITA } from "@/lib/visita";
 
-export const metadata = { title: "Guía de visita · Gradiox" };
+export const metadata = { title: "Guía de visita · Centiox" };
 
 const ICONO_CABLE: Record<string, LucideIcon> = { controladores: Server, internet: Globe, corriente: Plug };
 
@@ -27,11 +27,11 @@ export default function GuiaDeVisita() {
       <div className="gx-pila">
         <section className="gx-tarjeta" aria-labelledby="aparato">
           <h2 id="aparato" className="gx-titulo-seccion">El aparato, en un minuto</h2>
-          <p className="gx-sub">La pasarela puede ir de dos maneras y se elige con cada cliente. Como aparato de Gradiox: una caja pequeña, del tamaño de un router, sin pantalla. O como programa en un ordenador del cliente que ya esté siempre encendido junto al autómata. En los dos casos está en medio: escucha a los controladores y lleva lo que dicen a internet.</p>
-          <div className="gx-aparato" role="img" aria-label="El aparato de Gradiox en el centro, con un cable a los controladores, otro a internet y otro a la corriente">
+          <p className="gx-sub">La pasarela puede ir de dos maneras y se elige con cada cliente. Como aparato de Centiox: una caja pequeña, del tamaño de un router, sin pantalla. O como programa en un ordenador del cliente que ya esté siempre encendido junto al autómata. En los dos casos está en medio: escucha a los controladores y lleva lo que dicen a internet.</p>
+          <div className="gx-aparato" role="img" aria-label="El aparato de Centiox en el centro, con un cable a los controladores, otro a internet y otro a la corriente">
             <div className="centro">
               <Router size={26} strokeWidth={1.5} aria-hidden="true" />
-              <strong>Aparato de Gradiox</strong>
+              <strong>Aparato de Centiox</strong>
               <small>En el cuadro eléctrico o al lado</small>
             </div>
             <ul>
@@ -49,7 +49,7 @@ export default function GuiaDeVisita() {
               })}
             </ul>
           </div>
-          <p className="gx-nota">No se conecta a la cámara en sí, sino al controlador que la gobierna. Si una cámara es antigua y su controlador no tiene por dónde conectarse, se le pone una sonda de Gradiox. Si las cámaras están muy lejos unas de otras, puede hacer falta más de un aparato.</p>
+          <p className="gx-nota">No se conecta a la cámara en sí, sino al controlador que la gobierna. Si una cámara es antigua y su controlador no tiene por dónde conectarse, se le pone una sonda de Centiox. Si las cámaras están muy lejos unas de otras, puede hacer falta más de un aparato.</p>
         </section>
 
         <section className="gx-tarjeta" aria-labelledby="costes">

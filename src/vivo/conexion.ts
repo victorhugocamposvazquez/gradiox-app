@@ -90,7 +90,7 @@ export function recorridoDe(i: InstalacionViva): PasoVivo[] {
       titulo: i.simulada ? "Un autómata simulado hace de instalación" : "El autómata de la instalación gobierna el frío",
       texto: i.simulada
         ? `Esta instalación es de prueba: en vez de un autómata (PLC) real hay uno simulado, con ${camaras}${compresores}. Los valores que ves no son de una cámara de verdad; sirven para comprobar todo el recorrido antes de conectar la instalación real.`
-        : `${automata ? `El autómata (PLC) ${automata}` : "El autómata (PLC) de la instalación"} ya mide y decide: temperaturas, consignas, desescarches, compresores y alarmas de ${camaras}${compresores}. Gradiox no lo sustituye ni lo reprograma: lee lo que él ya sabe.`,
+        : `${automata ? `El autómata (PLC) ${automata}` : "El autómata (PLC) de la instalación"} ya mide y decide: temperaturas, consignas, desescarches, compresores y alarmas de ${camaras}${compresores}. Centiox no lo sustituye ni lo reprograma: lee lo que él ya sabe.`,
       datos: datos([
         ["Autómata", i.simulada ? "Simulado" : automata],
         ["Modelo de CPU", !i.simulada && f?.cpu && f.cpu !== automata && f.cpu],
@@ -114,7 +114,7 @@ export function recorridoDe(i: InstalacionViva): PasoVivo[] {
     },
     {
       id: "internet",
-      titulo: "Envía las lecturas a Gradiox por internet",
+      titulo: "Envía las lecturas a Centiox por internet",
       texto: `Sale ${INTERNET[f?.internet ?? ""] ?? "por la conexión de la planta"}, siempre llamando de dentro hacia fuera: no hay que abrir nada en la red ni dejar entrar a nadie. Si internet se cae, la pasarela sigue leyendo, lo guarda y lo entrega en orden cuando vuelve.`,
       datos: datos([["Guardadas esperando", c && c.pendientes > 0 ? plural(c.pendientes, "lectura", "lecturas") : undefined]]),
       estado: !i.entrega ? "falta" : i.conectada ? "bien" : "mal",
@@ -122,7 +122,7 @@ export function recorridoDe(i: InstalacionViva): PasoVivo[] {
     },
     {
       id: "nube",
-      titulo: "Gradiox guarda cada lectura y la enseña",
+      titulo: "Centiox guarda cada lectura y la enseña",
       texto: "Todo lo que llega queda guardado con su hora. De ahí salen Hoy y Servicios, con el estado de cada cámara, y los Históricos, para ver qué pasó y cuándo.",
       datos: [],
       estado: i.entrega ? "bien" : "falta",
@@ -131,7 +131,7 @@ export function recorridoDe(i: InstalacionViva): PasoVivo[] {
     {
       id: "avisos",
       titulo: "Marca lo que se sale de sus límites",
-      texto: "Los límites no se inventan aquí: son las alarmas de temperatura alta y baja que ya tiene puestas el autómata en cada cámara. Gradiox avisa en pantalla un grado antes de llegar a la alarma alta, y marca en rojo las averías y las alarmas. Los avisos al móvil y por correo todavía no están encendidos para esta instalación.",
+      texto: "Los límites no se inventan aquí: son las alarmas de temperatura alta y baja que ya tiene puestas el autómata en cada cámara. Centiox avisa en pantalla un grado antes de llegar a la alarma alta, y marca en rojo las averías y las alarmas. Los avisos al móvil y por correo todavía no están encendidos para esta instalación.",
       datos: datos([["Con alarma alta en el autómata", `${i.servicios.filter((s) => s.muyAlta !== null).length} de ${i.servicios.length}`]]),
       estado: "bien",
       ahora: "Vigilando en pantalla.",
@@ -140,8 +140,8 @@ export function recorridoDe(i: InstalacionViva): PasoVivo[] {
       id: "ordenes",
       titulo: c?.ordenes ? "Puede cambiar las consignas elegidas" : "Solo lee: no toca nada",
       texto: c?.ordenes
-        ? `Además de leer, Gradiox puede escribir en ${plural(c.escribibles, "variable elegida", "variables elegidas")} del autómata, y en ninguna más. Hace falta doble llave: activarlo en Gradiox y en el propio programa de la planta. Cada orden queda en los Históricos con quién la dio.`
-        : `Gradiox no puede cambiar nada en el autómata. ${f?.permiso === "ordenes" ? "Está hablado dar órdenes más adelante, sobre variables elegidas y con doble llave: activarlo en Gradiox y en el programa de la planta." : "Dar órdenes (por ejemplo ajustar consignas según el precio de la luz) es un paso aparte que se activa con doble llave, en Gradiox y en el programa de la planta."}`,
+        ? `Además de leer, Centiox puede escribir en ${plural(c.escribibles, "variable elegida", "variables elegidas")} del autómata, y en ninguna más. Hace falta doble llave: activarlo en Centiox y en el propio programa de la planta. Cada orden queda en los Históricos con quién la dio.`
+        : `Centiox no puede cambiar nada en el autómata. ${f?.permiso === "ordenes" ? "Está hablado dar órdenes más adelante, sobre variables elegidas y con doble llave: activarlo en Centiox y en el programa de la planta." : "Dar órdenes (por ejemplo ajustar consignas según el precio de la luz) es un paso aparte que se activa con doble llave, en Centiox y en el programa de la planta."}`,
       datos: datos([["Tarifa eléctrica", c?.tarifa ? "Apuntada" : undefined]]),
       estado: c?.ordenes ? "bien" : "falta",
       ahora: c?.ordenes ? "Órdenes encendidas." : "Órdenes apagadas.",

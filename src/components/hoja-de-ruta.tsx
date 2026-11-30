@@ -81,7 +81,7 @@ function HacerPaso({ id, c, cambiar, e, recargar, secretos, guardarSecretos, fot
             <p className="m-0 basis-full text-[13px] text-muted-foreground">El token se enseñó al conectar la instalación. Si no lo tienes, en la propia instalación, pestaña «Ajustes», se le da uno nuevo.</p>
           )}
           <ol className="gx-ruta-guia">
-            <li>{inst?.tecnica.soporte === "aparato" ? "Enchufa el aparato de Gradiox a la red del autómata y a la corriente." : inst?.tecnica.soporte === "ordenador" ? "Instala el programa de la pasarela en el ordenador del cliente que está en la red del autómata." : "Pon la pasarela en la red del autómata: el aparato de Gradiox, o el programa en un ordenador del cliente."}</li>
+            <li>{inst?.tecnica.soporte === "aparato" ? "Enchufa el aparato de Centiox a la red del autómata y a la corriente." : inst?.tecnica.soporte === "ordenador" ? "Instala el programa de la pasarela en el ordenador del cliente que está en la red del autómata." : "Pon la pasarela en la red del autómata: el aparato de Centiox, o el programa en un ordenador del cliente."}</li>
             <li>Al abrirlo, pega el token y la dirección del autómata.</li>
             <li>En cuanto entregue la primera lectura, este paso se marca solo.</li>
           </ol>
@@ -116,7 +116,7 @@ function HacerPaso({ id, c, cambiar, e, recargar, secretos, guardarSecretos, fot
               {(Object.keys(VIAS) as Via[]).map((v) => <option key={v} value={v}>{VIAS[v]}</option>)}
             </select>
           </label>
-          <label className="flex min-w-0 flex-[1_1_200px] flex-col gap-1.5 text-[13px] font-medium">Qué podrá hacer Gradiox (permisos)
+          <label className="flex min-w-0 flex-[1_1_200px] flex-col gap-1.5 text-[13px] font-medium">Qué podrá hacer Centiox (permisos)
             <select className="h-8 rounded-md border border-input bg-card px-2 text-sm font-normal shadow-xs" value={inst.tecnica.permiso} onChange={(ev) => instalacion(inst, { tecnica: { ...inst.tecnica, permiso: ev.target.value as Permiso } })}>
               {(Object.keys(PERMISOS) as Permiso[]).map((v) => <option key={v} value={v}>{PERMISOS[v]}</option>)}
             </select>
@@ -153,7 +153,7 @@ function HacerPaso({ id, c, cambiar, e, recargar, secretos, guardarSecretos, fot
             const suya = e.pasarelas.find((p) => p.ubicacion === i.id);
             return (
               <p key={i.id} className="gx-ruta-linea">
-                <span className="min-w-0 flex-1"><strong className="block font-medium">{nombreNave(i, n)}</strong><small className="block text-[13px] text-muted-foreground">{suya ? (suya.estrenada ? "Conectada y hablando con Gradiox" : "Conectada, falta instalar el programa") : "Sin conectar"}</small></span>
+                <span className="min-w-0 flex-1"><strong className="block font-medium">{nombreNave(i, n)}</strong><small className="block text-[13px] text-muted-foreground">{suya ? (suya.estrenada ? "Conectada y hablando con Centiox" : "Conectada, falta instalar el programa") : "Sin conectar"}</small></span>
                 {suya ? (
                   <Link href={`/ops/clientes/${c.id}/instalaciones/${i.id}?pestana=conexion`} className="text-[13px] font-medium text-acento-texto hover:underline">Ver su conexión</Link>
                 ) : (
@@ -177,20 +177,20 @@ function HacerPaso({ id, c, cambiar, e, recargar, secretos, guardarSecretos, fot
               <Copiar texto={token} rotulo="Copiar el token" />
             </div>
           )}
-          {!token && <p className="m-0 basis-full text-[13px] text-muted-foreground">Al conectar sale un token: es la llave con la que el programa de la planta entrega a Gradiox.</p>}
+          {!token && <p className="m-0 basis-full text-[13px] text-muted-foreground">Al conectar sale un token: es la llave con la que el programa de la planta entrega a Centiox.</p>}
           {error}
         </div>
       );
     }
     case "leyendo": {
-      // Primero que el programa hable con Gradiox; luego elegir qué variables se leen.
+      // Primero que el programa hable con Centiox; luego elegir qué variables se leen.
       const con = e.pasarelas.filter((p) => p.variables === 0 && p.propuestas > 0);
       const revisar = (p: PasarelaRuta) => (p.ubicacion ? `/ops/clientes/${c.id}/instalaciones/${p.ubicacion}?pestana=lecturas` : `/ops/instalaciones/${p.id}?pestana=lecturas`);
       if (e.pasarelas.length > 0 && e.pasarelas.every((p) => p.estrenada))
         return (
           <div className="gx-ruta-hacer">
             {con.length === 0 ? (
-              <p className="m-0 basis-full text-[13px] text-muted-foreground">El programa ya habla con Gradiox. Falta que, en la planta, se marquen las variables que se leen (en la página del propio programa); en cuanto llegue la lista, este paso se marca solo.</p>
+              <p className="m-0 basis-full text-[13px] text-muted-foreground">El programa ya habla con Centiox. Falta que, en la planta, se marquen las variables que se leen (en la página del propio programa); en cuanto llegue la lista, este paso se marca solo.</p>
             ) : (
               con.map((p) => (
                 <p key={p.id} className="gx-ruta-linea">
@@ -223,7 +223,7 @@ function HacerPaso({ id, c, cambiar, e, recargar, secretos, guardarSecretos, fot
             <div className="flex basis-full flex-col gap-2 rounded-md border border-primary/25 bg-acento-fondo p-3 text-[13px] [&_code]:font-mono [&_code]:text-sm [&_code]:break-all [&_p]:m-0" role="status">
               <p><strong>Contraseña de {clave.usuario}</strong> Mándasela ahora: no se vuelve a enseñar.</p>
               <code>{clave.clave}</code>
-              <Copiar texto={`Gradiox · https://gradiox.com/login\nUsuario: ${clave.usuario}\nContraseña: ${clave.clave}`} rotulo="Copiar usuario y contraseña" />
+              <Copiar texto={`Centiox · https://gradiox.com/login\nUsuario: ${clave.usuario}\nContraseña: ${clave.clave}`} rotulo="Copiar usuario y contraseña" />
             </div>
           )}
           <label className="flex min-w-0 flex-[1_1_200px] flex-col gap-1.5 text-[13px] font-medium">Usuario<Input value={usuario} onChange={(ev) => setUsuario(ev.target.value)} placeholder="antonio.rgv" autoComplete="off" autoCapitalize="none" spellCheck={false} maxLength={60} required minLength={3} className="h-8 bg-card text-sm font-normal" /></label>

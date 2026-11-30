@@ -323,8 +323,8 @@ export default function PaginaNave() {
           ) : (
             <section className="flex flex-col gap-3 rounded-lg border bg-card p-4 text-[13px]">
               <h2 className="flex items-center gap-2 text-sm font-semibold"><PlugZap className="size-4" strokeWidth={1.6} aria-hidden="true" />Conectar {nombre}</h2>
-              <p className="max-w-[68ch]">Se crea la conexión de esta instalación y sale un token. Ese token se pega en el programa de Gradiox de la planta (en su ordenador o en el aparato) y desde ese momento entrega lecturas aquí. Queda ya como de {c.nombre || "este cliente"} y en esta instalación: no hay que asignarla después.</p>
-              {faltan > 0 && <p className="max-w-[68ch] text-muted-foreground">A la ficha técnica le faltan {faltan === 1 ? "1 dato" : `${faltan} datos`}. Se puede conectar igual, pero conviene tenerla completa para saber por dónde y con qué permiso entra Gradiox.</p>}
+              <p className="max-w-[68ch]">Se crea la conexión de esta instalación y sale un token. Ese token se pega en el programa de Centiox de la planta (en su ordenador o en el aparato) y desde ese momento entrega lecturas aquí. Queda ya como de {c.nombre || "este cliente"} y en esta instalación: no hay que asignarla después.</p>
+              {faltan > 0 && <p className="max-w-[68ch] text-muted-foreground">A la ficha técnica le faltan {faltan === 1 ? "1 dato" : `${faltan} datos`}. Se puede conectar igual, pero conviene tenerla completa para saber por dónde y con qué permiso entra Centiox.</p>}
               <Button size="sm" className="w-fit" onClick={() => void conectar()} disabled={conectando}>
                 {conectando ? <LoaderCircle className="gx-gira" aria-hidden="true" /> : <PlugZap aria-hidden="true" />} Conectar y sacar el token
               </Button>
@@ -364,7 +364,7 @@ export default function PaginaNave() {
                 <EmptyHeader>
                   <EmptyMedia variant="icon"><x.Icono aria-hidden="true" /></EmptyMedia>
                   <EmptyTitle>{x.titulo}</EmptyTitle>
-                  <EmptyDescription>{x.texto} Para eso, {nombre} tiene que estar conectada con el programa de Gradiox de la planta.</EmptyDescription>
+                  <EmptyDescription>{x.texto} Para eso, {nombre} tiene que estar conectada con el programa de Centiox de la planta.</EmptyDescription>
                 </EmptyHeader>
                 <EmptyContent>
                   <Button size="sm" onClick={() => ir("conexion")}><PlugZap aria-hidden="true" />Conectar la instalación</Button>

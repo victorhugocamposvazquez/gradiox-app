@@ -1,4 +1,4 @@
-// Las tareas de Gradiox se guardan como incidencias de GitHub con la etiqueta
+// Las tareas de Centiox se guardan como incidencias de GitHub con la etiqueta
 // «tarea». Así las ve y las contesta quien trabaja en el repositorio, y la app
 // enseña sus respuestas. No hace falta base de datos.
 

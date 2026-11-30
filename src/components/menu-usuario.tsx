@@ -70,7 +70,7 @@ export function MenuUsuario({ abierto, alAbrir, salir }: { abierto: boolean; alA
     setAviso(null);
     try {
       const r = await fetch("/api/sesion/olvido", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ usuario: yo.usuario }) });
-      setAviso(r.ok ? { bien: true, texto: "Pedido. Gradiox te dará una contraseña nueva en cuanto lo vea." } : { bien: false, texto: "No se ha podido pedir. Prueba otra vez." });
+      setAviso(r.ok ? { bien: true, texto: "Pedido. Centiox te dará una contraseña nueva en cuanto lo vea." } : { bien: false, texto: "No se ha podido pedir. Prueba otra vez." });
     } catch {
       setAviso({ bien: false, texto: "No hay conexión con el servidor." });
     }
@@ -109,7 +109,7 @@ export function MenuUsuario({ abierto, alAbrir, salir }: { abierto: boolean; alA
               <label className="gx-campo">Tu nombre<input name="nombre" defaultValue={yo.nombre} required maxLength={120} autoComplete="name" /></label>
               <label className="gx-campo">Empresa<input name="empresa" defaultValue={yo.empresa} required maxLength={120} autoComplete="organization" /></label>
               <p className="gx-nota" style={{ margin: 0 }}>
-                {yo.tipo === "cliente" ? "El nombre de la empresa lo ven todos los de tu empresa y el equipo de Gradiox." : "Es lo que sale en tu usuario de la app."}
+                {yo.tipo === "cliente" ? "El nombre de la empresa lo ven todos los de tu empresa y el equipo de Centiox." : "Es lo que sale en tu usuario de la app."}
               </p>
               <span className="gx-acciones" style={{ marginTop: 0 }}>
                 <button type="submit" className="gx-boton" disabled={enviando}>{enviando ? "Guardando…" : "Guardar"}</button>
@@ -133,7 +133,7 @@ export function MenuUsuario({ abierto, alAbrir, salir }: { abierto: boolean; alA
               {yo?.tipo === "cliente" && !soporte && (
                 <>
                   <li><button type="button" onClick={() => { setModo("clave"); setAviso(null); }}><KeyRound size={17} strokeWidth={1.6} aria-hidden="true" /> Cambiar contraseña</button></li>
-                  <li><button type="button" onClick={() => void pedirNueva()}><LifeBuoy size={17} strokeWidth={1.6} aria-hidden="true" /> Pedir una contraseña nueva a Gradiox</button></li>
+                  <li><button type="button" onClick={() => void pedirNueva()}><LifeBuoy size={17} strokeWidth={1.6} aria-hidden="true" /> Pedir una contraseña nueva a Centiox</button></li>
                 </>
               )}
               {yo?.tipo === "equipo" && (
@@ -142,7 +142,7 @@ export function MenuUsuario({ abierto, alAbrir, salir }: { abierto: boolean; alA
                   <li className="nota">La contraseña del equipo se cambia en Vercel (GRADIOX_CLAVE).</li>
                 </>
               )}
-              <li><Link href="/sistema"><Download size={17} strokeWidth={1.6} aria-hidden="true" /> Instalar Gradiox en este aparato</Link></li>
+              <li><Link href="/sistema"><Download size={17} strokeWidth={1.6} aria-hidden="true" /> Instalar Centiox en este aparato</Link></li>
               <li><Link href="/como-funciona"><BookOpen size={17} strokeWidth={1.6} aria-hidden="true" /> Cómo funciona</Link></li>
               <li><Link href="/como-funciona/seguridad"><ShieldCheck size={17} strokeWidth={1.6} aria-hidden="true" /> Seguridad de tus datos</Link></li>
               <li className="salir"><button type="button" onClick={salir}><LogOut size={17} strokeWidth={1.6} aria-hidden="true" /> Salir</button></li>

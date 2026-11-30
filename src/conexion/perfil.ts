@@ -4,7 +4,7 @@
 
 import { ErrorModbus, type ClienteModbus, type Tabla } from "./modbus";
 
-/** Las señales que entiende Gradiox, iguales para cualquier marca. */
+/** Las señales que entiende Centiox, iguales para cualquier marca. */
 export type Senal = "temperatura" | "consigna" | "compresor" | "puerta" | "desescarche" | "alarma";
 const NUMERICAS = ["temperatura", "consigna"] as const;
 const BINARIAS = ["compresor", "puerta", "desescarche", "alarma"] as const;
@@ -14,13 +14,13 @@ export type Punto = {
   direccion: number;
   /** Cómo viene el dato: entero con signo, sin signo, o un bit dentro de un registro. */
   tipo: "int16" | "uint16" | "bit";
-  /** Por cuánto se multiplica lo leído para tener la unidad de Gradiox. 0,1 si el equipo da décimas. */
+  /** Por cuánto se multiplica lo leído para tener la unidad de Centiox. 0,1 si el equipo da décimas. */
   escala?: number;
   /** Qué bit del registro, cuando `tipo` es "bit" y la tabla es de registros. */
   bit?: number;
   /** El equipo da 1 cuando la señal está en reposo. */
   invertido?: boolean;
-  /** Solo si se puede escribir: rango que Gradiox no debe pasar nunca. */
+  /** Solo si se puede escribir: rango que Centiox no debe pasar nunca. */
   escribible?: { min: number; max: number };
 };
 

@@ -21,7 +21,7 @@ function comprobarProtocolo(peticion: Request): Respuesta | null {
   if (!/^\d{1,6}$/.test(cabeceraProtocolo)) return error(400, "Falta la versión del protocolo");
   const protocolo = Number(cabeceraProtocolo);
   // 426: el programa es demasiado viejo para este servidor y tiene que actualizarse.
-  if (protocolo < PROTOCOLO_MINIMO) return error(426, "Este programa es demasiado antiguo. Se actualizará solo; si no, pida la versión nueva a Gradiox");
+  if (protocolo < PROTOCOLO_MINIMO) return error(426, "Este programa es demasiado antiguo. Se actualizará solo; si no, pida la versión nueva a Centiox");
   if (protocolo > PROTOCOLO_MAXIMO) return error(400, "Este servidor todavía no entiende a un programa tan nuevo");
   return null;
 }
@@ -35,8 +35,8 @@ export async function identificar(peticion: Request, almacen: AlmacenPasarelas, 
   const p = await almacen.porHuella(huellaToken(token));
   if (!p) return error(401, "El token no es válido");
   const s = situacion(p, ahora);
-  if (s === "anulado") return error(403, "Este token está anulado. Pida uno nuevo a Gradiox");
-  if (s === "caducado") return error(403, "Este token ha caducado. Pida uno nuevo a Gradiox");
+  if (s === "anulado") return error(403, "Este token está anulado. Pida uno nuevo a Centiox");
+  if (s === "caducado") return error(403, "Este token ha caducado. Pida uno nuevo a Centiox");
   return p;
 }
 const esRechazo = (v: Pasarela | Respuesta): v is Respuesta => "estado" in v && typeof (v as Respuesta).estado === "number" && !("id" in v);
@@ -67,7 +67,7 @@ export async function vincular(peticion: Request, almacen: AlmacenPasarelas, aho
       const fallos = (x.codigo?.fallos ?? 0) + 1;
       await almacen.guardar(id, { ...datos, codigo: fallos >= CODIGO_FALLOS ? undefined : { ...x.codigo!, fallos } });
     }
-    return error(404, "Código no válido o caducado. Pida uno nuevo a Gradiox");
+    return error(404, "Código no válido o caducado. Pida uno nuevo a Centiox");
   }
   const token = nuevoToken();
   const { id, creada: _, actualizada: __, contacto: ___, ...datos } = p;

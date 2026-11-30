@@ -20,7 +20,7 @@ export const enMiInstalacion = (ruta: string) => PESTANAS_INSTALACION.some((p) =
 export function PestanasInstalacion() {
   const ruta = usePathname();
   const { vivo } = useNaveViva();
-  // Las naves de todos los clientes solo las ve el equipo de Gradiox; el cliente ve la suya.
+  // Las naves de todos los clientes solo las ve el equipo de Centiox; el cliente ve la suya.
   const pestanas = PESTANAS_INSTALACION.filter((p) => !("equipo" in p) || vivo.quien !== "cliente");
   return (
     <div className="mb-4 flex flex-col gap-2">

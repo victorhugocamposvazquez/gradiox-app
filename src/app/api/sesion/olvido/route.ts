@@ -6,7 +6,7 @@ const CABECERAS = { "Cache-Control": "no-store" };
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
- * «He olvidado la contraseña»: se apunta para que Gradiox le dé una nueva
+ * «He olvidado la contraseña»: se apunta para que Centiox le dé una nueva
  * desde el panel interno. Contesta lo mismo exista o no el usuario, para no
  * dejar averiguar quién tiene cuenta. No usa sesión.
  */
@@ -20,5 +20,5 @@ export async function POST(peticion: Request) {
     return NextResponse.json({ error: "No se ha podido apuntar. Vuelve a intentarlo en un momento." }, { status: 503, headers: CABECERAS });
   }
   await espera(400);
-  return NextResponse.json({ ok: true, texto: "Apuntado. Si el usuario existe, Gradiox te dará una contraseña nueva en cuanto lo vea." }, { headers: CABECERAS });
+  return NextResponse.json({ ok: true, texto: "Apuntado. Si el usuario existe, Centiox te dará una contraseña nueva en cuanto lo vea." }, { headers: CABECERAS });
 }

@@ -1,4 +1,4 @@
-// Ajustes sueltos de Gradiox que se cambian desde la app, como el nombre y la
+// Ajustes sueltos de Centiox que se cambian desde la app, como el nombre y la
 // empresa del usuario del equipo (que no tiene fila propia porque vive en el
 // servidor). Con base de datos quedan guardados; sin ella, en la memoria.
 
@@ -7,7 +7,7 @@ import { opcionesBase } from "../conexion/base";
 import { direccionBase } from "../conexion/servidor";
 
 export type DatosEquipo = { nombre: string; empresa: string };
-export const EQUIPO_POR_DEFECTO: DatosEquipo = { nombre: "Equipo de Gradiox", empresa: "Gradiox" };
+export const EQUIPO_POR_DEFECTO: DatosEquipo = { nombre: "Equipo de Centiox", empresa: "Centiox" };
 
 export type AlmacenAjustes = {
   tipo: "memoria" | "base";

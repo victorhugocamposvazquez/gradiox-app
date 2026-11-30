@@ -11,7 +11,7 @@ export async function GET(peticion: Request) {
   const pasarela = new URL(peticion.url).searchParams.get("pasarela");
   const cabeceras = { "Cache-Control": "no-store" };
   try {
-    // Estas pasarelas (las de Modbus de la primera prueba) no son de ningún cliente: solo las ve el equipo de Gradiox.
+    // Estas pasarelas (las de Modbus de la primera prueba) no son de ningún cliente: solo las ve el equipo de Centiox.
     const q = await quienEs(peticion);
     if (!q) return NextResponse.json({ error: "Sin sesión" }, { status: 401, headers: cabeceras });
     if (q.tipo === "cliente") return NextResponse.json(pasarela === null ? { pasarelas: [], abierta: false, guardado: "base" } : { medidas: [] }, { headers: cabeceras });

@@ -155,7 +155,7 @@ export class Pasarela {
   }
 }
 
-/** Entrega por internet a la nube de Gradiox. La conexión siempre sale de la pasarela. */
+/** Entrega por internet a la nube de Centiox. La conexión siempre sale de la pasarela. */
 export function enviarPorHttp(url: string, pasarela: string, clave: string, pedir: typeof fetch = fetch): OpcionesPasarela["enviar"] {
   return async (lote) => {
     const r = await pedir(url, {

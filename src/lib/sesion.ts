@@ -1,5 +1,5 @@
 // Acceso a la app. Hay dos clases de usuario:
-// - El del equipo de Gradiox, que se configura en el servidor (GRADIOX_USUARIO
+// - El del equipo de Centiox, que se configura en el servidor (GRADIOX_USUARIO
 //   y GRADIOX_CLAVE) y lo ve todo.
 // - Los de cada cliente, que se dan de alta en el panel interno (src/accesos)
 //   y solo ven las instalaciones de su cliente.

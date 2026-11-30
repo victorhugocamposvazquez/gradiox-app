@@ -128,7 +128,7 @@ export default function PaginaInstalacion() {
           <h1 className="text-xl font-semibold tracking-tight break-words max-md:sr-only">{p.nombre}</h1>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
             {estado && <Estado tono={estado.tono} texto={estado.texto} />}
-            <span>{c ? `Último contacto ${hace(c.t, cabeza.ahora)}` : "Su programa todavía no ha hablado con Gradiox"}</span>
+            <span>{c ? `Último contacto ${hace(c.t, cabeza.ahora)}` : "Su programa todavía no ha hablado con Centiox"}</span>
             {c && <span>Programa {c.programa}</span>}
             <span>{p.variables.length} {p.variables.length === 1 ? "variable" : "variables"}</span>
             {!cliente && <span>Sin cliente asignado</span>}

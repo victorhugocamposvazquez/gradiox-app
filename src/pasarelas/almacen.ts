@@ -55,7 +55,7 @@ export type AlmacenPasarelas = {
   ordenesAbiertas(id: string): Promise<Orden[]>;
   /** Historial por fechas de petición, de la más nueva a la más antigua. */
   ordenes(id: string, filtro?: FiltroOrdenes): Promise<Orden[]>;
-  /** Guarda una actuación nueva o su último estado. Nunca se borran: son el registro de lo que Gradiox ha cambiado para ahorrar. */
+  /** Guarda una actuación nueva o su último estado. Nunca se borran: son el registro de lo que Centiox ha cambiado para ahorrar. */
   guardarActuacion(id: string, a: Actuacion): Promise<void>;
   /** De la más reciente a la más antigua. */
   actuaciones(id: string, soloActivas?: boolean): Promise<Actuacion[]>;
@@ -260,7 +260,7 @@ export const TABLAS_PASARELAS = [
   )`,
   "create index if not exists gradiox_ordenes_opc_pasarela_pedida on gradiox_ordenes_opc (pasarela, pedida desc)",
   "alter table gradiox_ordenes_opc enable row level security",
-  // Una fila por actuación para ahorrar. Tampoco se borra: dice qué cambió Gradiox, cuánto esperaba ahorrar y cómo acabó.
+  // Una fila por actuación para ahorrar. Tampoco se borra: dice qué cambió Centiox, cuánto esperaba ahorrar y cómo acabó.
   `create table if not exists gradiox_actuaciones (
     id text primary key,
     pasarela uuid not null references gradiox_pasarelas (id) on delete cascade,

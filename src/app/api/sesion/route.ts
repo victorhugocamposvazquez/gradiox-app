@@ -12,7 +12,7 @@ const CABECERAS = { "Cache-Control": "no-store" };
 // Para que un usuario que no existe tarde lo mismo que una contraseña mal puesta.
 let huellaFalsa: Promise<string> | undefined;
 
-/** Quién está dentro: el equipo de Gradiox o el usuario de un cliente, con su nombre y el de su empresa. */
+/** Quién está dentro: el equipo de Centiox o el usuario de un cliente, con su nombre y el de su empresa. */
 export async function GET(peticion: Request) {
   try {
     const q = await quienEs(peticion);
@@ -26,7 +26,7 @@ export async function GET(peticion: Request) {
 }
 
 /**
- * Entrar: primero se mira si es el usuario del equipo de Gradiox (el del
+ * Entrar: primero se mira si es el usuario del equipo de Centiox (el del
  * servidor); si no, el de un cliente dado de alta en el panel interno.
  */
 export async function POST(peticion: Request) {
@@ -68,7 +68,7 @@ export async function POST(peticion: Request) {
       }
       if (acceso && vale && !acceso.activo) {
         await espera(700);
-        return NextResponse.json({ error: "Este usuario está desactivado. Pide a Gradiox que lo vuelva a activar." }, { status: 403 });
+        return NextResponse.json({ error: "Este usuario está desactivado. Pide a Centiox que lo vuelva a activar." }, { status: 403 });
       }
     } catch {
       return NextResponse.json({ error: "No se ha podido comprobar el usuario. Vuelve a intentarlo en un momento." }, { status: 503 });

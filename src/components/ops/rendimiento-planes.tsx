@@ -43,7 +43,7 @@ export function Rendimiento({ nombre, inst, lee, irA }: { nombre: string; inst: 
   return (
     <div className="flex flex-col gap-4">
       <div className="rounded-lg border border-aviso/30 bg-aviso-fondo p-3 text-sm">
-        <span className="font-medium">Todavía sin números.</span> Gradiox aún no calcula el rendimiento de ninguna instalación. Aquí se verá en cuanto {nombre} tenga lo de la lista de abajo y esté programado el cálculo.
+        <span className="font-medium">Todavía sin números.</span> Centiox aún no calcula el rendimiento de ninguna instalación. Aquí se verá en cuanto {nombre} tenga lo de la lista de abajo y esté programado el cálculo.
       </div>
 
       <Card className="gap-2">
@@ -70,7 +70,7 @@ export function Rendimiento({ nombre, inst, lee, irA }: { nombre: string; inst: 
           <ul className="m-0 flex list-none flex-col divide-y p-0">
             <Paso
               hecho={lee ? "si" : "no"}
-              titulo="Que Gradiox lea la instalación"
+              titulo="Que Centiox lea la instalación"
               detalle={lee ? "Ya entrega lecturas." : "Todavía no entrega lecturas."}
               accion={lee ? undefined : <Button size="sm" variant="outline" onClick={() => irA("conexion")}>Conectar</Button>}
             />
@@ -88,7 +88,7 @@ export function Rendimiento({ nombre, inst, lee, irA }: { nombre: string; inst: 
               );
             })}
             <Paso hecho="no" titulo="Potencia y modelo de cada compresor" detalle="Y si las presiones que da el autómata son relativas o absolutas. Se piden al instalador." />
-            <Paso hecho="no" titulo="El cálculo dentro de Gradiox" detalle="Las fórmulas están escritas (docs/rendimiento.md); falta programarlas." />
+            <Paso hecho="no" titulo="El cálculo dentro de Centiox" detalle="Las fórmulas están escritas (docs/rendimiento.md); falta programarlas." />
           </ul>
         </CardContent>
       </Card>
@@ -97,7 +97,7 @@ export function Rendimiento({ nombre, inst, lee, irA }: { nombre: string; inst: 
 }
 
 /**
- * Planes de una instalación: lo que Gradiox hace por su cuenta, vigilar o ajustar.
+ * Planes de una instalación: lo que Centiox hace por su cuenta, vigilar o ajustar.
  * El único que existe hoy es «Consignas por tarifa» (antes la pestaña «Ahorro»), y va dentro.
  */
 export function Planes({ tarifa }: { tarifa: ReactNode }) {
@@ -105,7 +105,7 @@ export function Planes({ tarifa }: { tarifa: ReactNode }) {
   return (
     <div className="flex flex-col gap-4">
       <p className="m-0 max-w-3xl text-sm text-muted-foreground">
-        Un plan es algo que Gradiox hace solo en esta instalación. Los que <b>vigilan</b> avisan antes de que algo falle; los que <b>ajustan</b> cambian consignas del autómata dentro de unos límites, nunca seguridades. Ninguno escribe en una planta real sin el visto bueno de Hugo.
+        Un plan es algo que Centiox hace solo en esta instalación. Los que <b>vigilan</b> avisan antes de que algo falle; los que <b>ajustan</b> cambian consignas del autómata dentro de unos límites, nunca seguridades. Ninguno escribe en una planta real sin el visto bueno de Hugo.
       </p>
 
       <Card className="gap-3">

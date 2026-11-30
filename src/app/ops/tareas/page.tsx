@@ -151,7 +151,7 @@ export default function Tareas() {
       <header className="gx-cabecera">
         <div>
           <h1>Tareas</h1>
-          <p className="gx-sub">Lo que falta por hacer en Gradiox. Lo que anotes aquí lo lee Claude, y sus respuestas aparecen en cada tarea.</p>
+          <p className="gx-sub">Lo que falta por hacer en Centiox. Lo que anotes aquí lo lee Claude, y sus respuestas aparecen en cada tarea.</p>
         </div>
       </header>
 

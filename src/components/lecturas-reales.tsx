@@ -114,8 +114,8 @@ export function LecturasReales() {
       ) : datos.pasarelas.length === 0 ? (
         <p className="gx-vacio">
           {datos.abierta
-            ? "Todavía no ha entregado ninguna pasarela. El primer paso es encender una con el programa de Gradiox: en cuanto entregue, sus equipos aparecen aquí."
-            : "Todavía no puede entrar ninguna lectura. El primer paso es poner la clave de pasarelas en el servidor; después, encender una pasarela con el programa de Gradiox."}
+            ? "Todavía no ha entregado ninguna pasarela. El primer paso es encender una con el programa de Centiox: en cuanto entregue, sus equipos aparecen aquí."
+            : "Todavía no puede entrar ninguna lectura. El primer paso es poner la clave de pasarelas en el servidor; después, encender una pasarela con el programa de Centiox."}
         </p>
       ) : (
         datos.pasarelas.map((p) => (

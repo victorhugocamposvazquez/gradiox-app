@@ -16,7 +16,7 @@ export type GrupoIndice = { nombre: string; filas: FilaIndice[] };
 
 // El rastro de esta pestaña del navegador: por qué pantallas se ha pasado. Sirve para que
 // «atrás» vuelva a donde estabas de verdad y, si se entró por un enlace directo (no hay de
-// dónde volver), suba un nivel en vez de sacarte de Gradiox.
+// dónde volver), suba un nivel en vez de sacarte de Centiox.
 const CLAVE_RASTRO = "gx-rastro";
 function leerRastro(): string[] {
   try {

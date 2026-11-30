@@ -1,4 +1,4 @@
-// Los cinco tipos (niveles) de automatización de Gradiox: qué hace cada uno, qué hace
+// Los cinco tipos (niveles) de automatización de Centiox: qué hace cada uno, qué hace
 // falta, qué consigue, cuánto cuesta, cuánto tarda, quién hace qué, riesgos y garantías,
 // y en qué punto está hoy. Es la fuente de la página /ops/automatizacion, pensada para
 // explicarlo en una reunión. Las reglas finas están en docs/rendimiento.md (sección 9):
@@ -23,7 +23,7 @@ export interface NivelAuto {
   numero: 0 | 1 | 2 | 3 | 4;
   nombre: string;
   frase: string;
-  /** Lo que hace Gradiox en este nivel. */
+  /** Lo que hace Centiox en este nivel. */
   hace: string[];
   /** Lo que nunca hace todavía en este nivel. */
   noHace: string;
@@ -51,7 +51,7 @@ export interface NivelAuto {
 export const PRINCIPIOS = [
   {
     titulo: "Solo consignas",
-    texto: "Gradiox cambia consignas de regulación (temperaturas y presiones objetivo). Nunca toca seguridades, alarmas, válvulas ni arranca o para compresores.",
+    texto: "Centiox cambia consignas de regulación (temperaturas y presiones objetivo). Nunca toca seguridades, alarmas, válvulas ni arranca o para compresores.",
   },
   {
     titulo: "Si algo falla, vuelve lo de siempre",
@@ -67,7 +67,7 @@ export const NIVELES_AUTO: NivelAuto[] = [
   {
     numero: 0,
     nombre: "Mirar",
-    frase: "Gradiox lee la instalación, calcula y guarda. Todavía no enseña propuestas.",
+    frase: "Centiox lee la instalación, calcula y guarda. Todavía no enseña propuestas.",
     hace: [
       "Lee por OPC UA las variables del autómata cada pocos segundos y las guarda.",
       "Comprueba si las presiones son relativas o absolutas antes de calcular nada.",
@@ -86,7 +86,7 @@ export const NIVELES_AUTO: NivelAuto[] = [
       "Ficha de la instalación: refrigerante, presión relativa o absoluta, altitud, modelos de compresor.",
     ],
     equipos: [
-      { que: "Pasarela Gradiox en un PC de la planta con acceso al autómata", coste: "0 € si se usa el PC que ya hay; un PC industrial dedicado es recomendable", quien: "Gradiox instala, el instalador da acceso", obligatorio: true },
+      { que: "Pasarela Centiox en un PC de la planta con acceso al autómata", coste: "0 € si se usa el PC que ya hay; un PC industrial dedicado es recomendable", quien: "Centiox instala, el instalador da acceso", obligatorio: true },
       { que: "Servidor OPC UA del autómata activado (S7-1500 ya lo trae)", coste: "0 €; horas del instalador para activarlo", quien: "Instalador", obligatorio: true },
     ],
     automata: ["Activar el servidor OPC UA y dar un usuario de solo lectura."],
@@ -115,7 +115,7 @@ export const NIVELES_AUTO: NivelAuto[] = [
   {
     numero: 1,
     nombre: "Avisar",
-    frase: "Gradiox avisa de averías y de dinero perdido, con la prueba y qué revisar. No toca nada.",
+    frase: "Centiox avisa de averías y de dinero perdido, con la prueba y qué revisar. No toca nada.",
     hace: [
       "Avisos de avería: compresor que gasta más que antes, descarga caliente, filtro de aceite cargado, condensador que rinde menos, aire en el circuito, arranques seguidos, sonda dudosa (A1–A15).",
       "Aviso cuando alguien cambia una consigna a mano, con lo que cuesta.",
@@ -158,7 +158,7 @@ export const NIVELES_AUTO: NivelAuto[] = [
     coste: "0 € en equipos. Opcional: sondas de líquido.",
     riesgos: [
       { riesgo: "Demasiados avisos y que se ignoren", garantia: "Cada aviso tiene persistencia mínima (minutos o días) y se revisan los primeros a mano (criterio de gestión de alarmas ISA-18.2)." },
-      { riesgo: "Confundir un aviso de Gradiox con una alarma de seguridad", garantia: "Los avisos no sustituyen las alarmas del autómata ni del cuadro, y se dice en pantalla y en el contrato." },
+      { riesgo: "Confundir un aviso de Centiox con una alarma de seguridad", garantia: "Los avisos no sustituyen las alarmas del autómata ni del cuadro, y se dice en pantalla y en el contrato." },
     ],
     hoy: [
       { texto: "Avisos y consumo esperado desde el primer día (prueba de arranque)", estado: "simulado" },
@@ -169,7 +169,7 @@ export const NIVELES_AUTO: NivelAuto[] = [
   {
     numero: 2,
     nombre: "Proponer",
-    frase: "Gradiox propone un cambio de consigna con su ahorro estimado. Una persona lo aplica con un toque.",
+    frase: "Centiox propone un cambio de consigna con su ahorro estimado. Una persona lo aplica con un toque.",
     hace: [
       "Propone ajustes concretos: condensación flotante, aspiración flotante, frío a horas baratas, devolver consignas movidas, y el resto de la lista J1–J11 según su tope.",
       "Cada propuesta dice el cambio, el porqué, los límites y cómo se medirá.",
@@ -197,8 +197,8 @@ export const NIVELES_AUTO: NivelAuto[] = [
       { que: "Sonda exterior de temperatura y humedad, si no la hay", coste: "Sin presupuesto pedido", quien: "Instalador", obligatorio: true },
     ],
     automata: [
-      "Bloque «consigna remota» (una página de especificación, la escribe Gradiox): consigna del frigorista aparte, consigna remota (lo único que Gradiox puede escribir), selector Local/Remoto en el cuadro, latido (si no llega en 60–120 s vuelve la consigna del frigorista), límites y rampa que solo se cambian en planta.",
-      "Interfaz OPC UA «Gradiox» con usuario propio y cifrado, solo con las consignas remotas.",
+      "Bloque «consigna remota» (una página de especificación, la escribe Centiox): consigna del frigorista aparte, consigna remota (lo único que Centiox puede escribir), selector Local/Remoto en el cuadro, latido (si no llega en 60–120 s vuelve la consigna del frigorista), límites y rampa que solo se cambian en planta.",
+      "Interfaz OPC UA «Centiox» con usuario propio y cifrado, solo con las consignas remotas.",
       "Prueba de corte del latido en planta, con el frigorista delante.",
     ],
     software: [
@@ -208,7 +208,7 @@ export const NIVELES_AUTO: NivelAuto[] = [
     ],
     papeles: [
       "Envolvente firmada por la frigorista mantenedora y el titular: mínimos, máximos y rampa de cada consigna, anotada en el libro de la instalación (RSIF art. 15.2.e).",
-      "Contrato: Gradiox no es función de seguridad; protocolo de verificación del ahorro como anexo.",
+      "Contrato: Centiox no es función de seguridad; protocolo de verificación del ahorro como anexo.",
     ],
     quien: {
       gradiox: ["Especificar el bloque del autómata", "Programar propuestas, guardia de la pasarela y verificación", "Informe mensual"],
@@ -242,7 +242,7 @@ export const NIVELES_AUTO: NivelAuto[] = [
   {
     numero: 3,
     nombre: "Aplicar con aviso",
-    frase: "Gradiox aplica solo los ajustes que ya se han probado, dentro de la envolvente, y avisa de cada cambio.",
+    frase: "Centiox aplica solo los ajustes que ya se han probado, dentro de la envolvente, y avisa de cada cambio.",
     hace: [
       "Aplica sin esperar a nadie los ajustes que llegaron a este nivel, dentro de los límites firmados.",
       "Avisa de cada cambio en el momento, con botón para deshacerlo.",
@@ -251,7 +251,7 @@ export const NIVELES_AUTO: NivelAuto[] = [
     noHace: "No estrena ajustes nuevos ni amplía límites; de noche y en festivos solo trabaja con lo ya validado.",
     consigue: [
       "El ahorro de cada hora, no solo de cuando alguien mira el panel (por ejemplo, condensación siguiendo al tiempo de noche).",
-      "Menos trabajo para el técnico: aprueba una vez, Gradiox lo mantiene.",
+      "Menos trabajo para el técnico: aprueba una vez, Centiox lo mantiene.",
     ],
     ahorro: "El mismo tipo de ajustes que en el nivel 2, aplicados todo el tiempo. Lo que se gana de más frente al nivel 2 se mide con los días de control; no se promete un porcentaje.",
     calidad: "Ahorro total medido; el de cada ajuste, estimado.",
@@ -282,16 +282,16 @@ export const NIVELES_AUTO: NivelAuto[] = [
     plazo: "Grupo «Presiones» hacia la semana 10 (hasta la 17 si su ahorro es pequeño y cuesta más medirlo); grupo «Horario y potencia» hacia la semana 16.",
     coste: "Sin equipos obligatorios nuevos. Seguro y, si se quiere COP medido, caudalímetro de glicol.",
     riesgos: [
-      { riesgo: "Un error de Gradiox aplicado sin que nadie mire", garantia: "Límites guardados en la pasarela que la nube no puede ampliar, rampa en el autómata, órdenes que caducan a 2 min, selector del frigorista." },
+      { riesgo: "Un error de Centiox aplicado sin que nadie mire", garantia: "Límites guardados en la pasarela que la nube no puede ampliar, rampa en el autómata, órdenes que caducan a 2 min, selector del frigorista." },
       { riesgo: "Credenciales de la nube robadas", garantia: "La envolvente solo se amplía en planta; token revocable; usuario OPC UA propio sin acceso a nada más (IEC 62443)." },
-      { riesgo: "Un técnico trabaja en la instalación mientras Gradiox ajusta", garantia: "Si toca una consigna o el selector, ese ajuste se aparta 24 h (72 h si se repite)." },
+      { riesgo: "Un técnico trabaja en la instalación mientras Centiox ajusta", garantia: "Si toca una consigna o el selector, ese ajuste se aparta 24 h (72 h si se repite)." },
     ],
     hoy: [{ texto: "Todo lo de este nivel", estado: "pendiente" }],
   },
   {
     numero: 4,
     nombre: "Automático",
-    frase: "Gradiox lleva los ajustes probados por su cuenta y manda un informe semanal.",
+    frase: "Centiox lleva los ajustes probados por su cuenta y manda un informe semanal.",
     hace: [
       "Lleva solo los ajustes que llegaron a este nivel, sin aviso por cada cambio.",
       "Un día por semana, sorteado y apuntado antes, trabaja con las consignas del frigorista para seguir demostrando el ahorro.",
@@ -354,7 +354,7 @@ export const TOPES: TopeAjuste[] = [
   { ajuste: "Orden de compresores (J3)", tope: 2, porQue: "Los arranques y paros los decide el autómata." },
 ];
 
-/** Lo que Gradiox no escribe nunca, en ningún nivel. */
+/** Lo que Centiox no escribe nunca, en ningún nivel. */
 export const NUNCA = [
   "Enclavamientos y seguridades",
   "Presostatos y su tarado",
@@ -367,7 +367,7 @@ export const NUNCA = [
 ];
 
 export const CAPAS = [
-  { titulo: "Seguridades del autómata y del cuadro", texto: "Presostatos, válvulas de seguridad, detección de amoniaco, paradas de emergencia. Gradiox no las toca (EN 378-2 las pide independientes de la regulación)." },
+  { titulo: "Seguridades del autómata y del cuadro", texto: "Presostatos, válvulas de seguridad, detección de amoniaco, paradas de emergencia. Centiox no las toca (EN 378-2 las pide independientes de la regulación)." },
   { titulo: "Bloque «consigna remota» en el autómata", texto: "Lo programa el instalador. Consigna del frigorista aparte, límites y rampa que solo se cambian en planta, selector Local/Remoto y latido: si algo falla, vuelve solo a la consigna del frigorista, aunque no haya internet ni PC." },
   { titulo: "Guardia en la pasarela", texto: "Guarda la envolvente (la nube no la puede ampliar), frena los cambios bruscos y, si pierde la nube 5 minutos, reescribe las consignas originales guardadas en disco. Tiene su botón de parada." },
   { titulo: "La nube", texto: "Decide, estima y verifica. Sus órdenes caducan a los 2 minutos, así que un fallo suyo queda acotado por las capas de abajo." },
@@ -398,12 +398,12 @@ export const PENDIENTE: { texto: string; quien: string }[] = [
   { texto: "Base de datos Supabase para guardar historia, avisos y registro", quien: "Hugo" },
   { texto: "Pedir al instalador: potencia por compresor, modelos y hojas de selección, presión relativa o absoluta, temperatura exterior, facturas", quien: "Hugo" },
   { texto: "Rellenar en la ficha técnica de cada instalación qué equipos de medida ya tiene y si el autómata los lee (apartado 6, también desde el enlace del instalador)", quien: "Instalador" },
-  { texto: "Especificación del bloque «consigna remota» y prueba en el autómata simulado", quien: "Gradiox" },
-  { texto: "Guardia local de la pasarela (latido, rampa, vuelta sin nube)", quien: "Gradiox" },
+  { texto: "Especificación del bloque «consigna remota» y prueba en el autómata simulado", quien: "Centiox" },
+  { texto: "Guardia local de la pasarela (latido, rampa, vuelta sin nube)", quien: "Centiox" },
   { texto: "Consulta escrita a Industria o a un OCA: ¿cambiar consignas por software es explotación o modificación?", quien: "Hugo" },
   { texto: "Consulta a 2 gestores de CAE y 1 verificador sobre la actuación singular", quien: "Hugo" },
   { texto: "Modelo de contrato con envolvente firmada y exclusión de función de seguridad; seguro", quien: "Hugo" },
-  { texto: "Pasar la tarifa a 3.0TD/6.xTD (seis periodos) y etiquetar como estimado el ahorro de la actuación por tarifa", quien: "Gradiox" },
+  { texto: "Pasar la tarifa a 3.0TD/6.xTD (seis periodos) y etiquetar como estimado el ahorro de la actuación por tarifa", quien: "Centiox" },
 ];
 
 export const ROTULO_HOY: Record<EstadoHoy, string> = { hecho: "Hecho", simulado: "Solo simulado", pendiente: "Pendiente" };
@@ -454,7 +454,7 @@ export const GRUPOS: GrupoAjustes[] = [
 
 export const CALENDARIO: { semanas: string; que: string }[] = [
   { semanas: "0–2", que: "Conexión y ficha; integrar los analizadores; pedir al instalador sus históricos de consumo. Avisos de física desde el primer día." },
-  { semanas: "1–4", que: "El instalador programa el bloque «consigna remota» (Gradiox da la especificación); prueba en simulado; envolvente firmada; consulta a Industria enviada." },
+  { semanas: "1–4", que: "El instalador programa el bloque «consigna remota» (Centiox da la especificación); prueba en simulado; envolvente firmada; consulta a Industria enviada." },
   { semanas: "4", que: "Prueba de corte del latido en planta, con el frigorista. Empiezan «Desde el primer día» y «Presiones» en «Proponer», con días de control." },
   { semanas: "4–10", que: "Días de control de «Presiones». Revisiones fijadas a las 2, 4 y 6 semanas. Si el ahorro es pequeño (3 %), puede alargarse hasta la semana 17." },
   { semanas: "≈10", que: "«Presiones» pasa a «Aplicar con aviso» si cumple su puerta y está la respuesta de Industria. Empieza «Horario y potencia» en «Proponer»." },

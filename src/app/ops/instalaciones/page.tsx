@@ -70,7 +70,7 @@ export default function Instalaciones() {
     <div className="flex flex-col gap-4">
       <header className="flex flex-col gap-1">
         <h1 className="text-xl font-semibold tracking-tight">Conexiones</h1>
-        <p className="max-w-[68ch] text-[13px] text-muted-foreground">Todas las conexiones con un programa de Gradiox que lee un PLC. Lo normal es conectar desde la instalación de un cliente (Cliente → Instalación → Conexión), y entonces se ve dentro de la instalación. Aquí quedan además las de prueba o las que aún no son de nadie.</p>
+        <p className="max-w-[68ch] text-[13px] text-muted-foreground">Todas las conexiones con un programa de Centiox que lee un PLC. Lo normal es conectar desde la instalación de un cliente (Cliente → Instalación → Conexión), y entonces se ve dentro de la instalación. Aquí quedan además las de prueba o las que aún no son de nadie.</p>
       </header>
 
       {guardado === "memoria" && <SinBase />}

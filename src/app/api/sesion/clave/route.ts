@@ -9,7 +9,7 @@ const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * Cambiar la propia contraseña, con la de ahora. Solo los usuarios de un
- * cliente: la del equipo de Gradiox se cambia en el servidor. Cierra las demás
+ * cliente: la del equipo de Centiox se cambia en el servidor. Cierra las demás
  * sesiones abiertas de ese usuario y deja esta abierta.
  */
 export async function POST(peticion: Request) {
@@ -17,7 +17,7 @@ export async function POST(peticion: Request) {
   const q = await quienEs(peticion).catch(() => null);
   if (!c || !q) return NextResponse.json({ error: "Sin sesión" }, { status: 401, headers: CABECERAS });
   if (q.tipo === "cliente" && q.soporte) return NextResponse.json({ error: "En una visita de soporte no se puede cambiar nada." }, { status: 403, headers: CABECERAS });
-  if (q.tipo !== "cliente") return NextResponse.json({ error: "La contraseña del equipo de Gradiox se cambia en el servidor (GRADIOX_CLAVE en Vercel)." }, { status: 400, headers: CABECERAS });
+  if (q.tipo !== "cliente") return NextResponse.json({ error: "La contraseña del equipo de Centiox se cambia en el servidor (GRADIOX_CLAVE en Vercel)." }, { status: 400, headers: CABECERAS });
   const d = (await peticion.json().catch(() => ({}))) as { actual?: unknown; nueva?: unknown };
   const actual = typeof d.actual === "string" ? d.actual : "";
   const nueva = typeof d.nueva === "string" ? d.nueva : "";

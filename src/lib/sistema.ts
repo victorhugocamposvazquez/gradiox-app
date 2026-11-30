@@ -80,7 +80,7 @@ export function comprobaciones(e: Entrada): Comprobacion[] {
     detalle: e.precio.real ? `Real: PVPC de Red Eléctrica${e.precio.leido ? `, leído a las ${e.horaTexto(e.precio.leido)}` : ""}.` : "No se ha podido leer el de Red Eléctrica. El plan de luz usa un precio simulado.",
   });
   pon({
-    id: "servidor", grupo: "cadena", nivel: e.servidor === null ? "mirar" : e.servidor.ms === null ? "mal" : e.servidor.ms > 2000 ? "mirar" : "bien", titulo: "Servidor de Gradiox",
+    id: "servidor", grupo: "cadena", nivel: e.servidor === null ? "mirar" : e.servidor.ms === null ? "mal" : e.servidor.ms > 2000 ? "mirar" : "bien", titulo: "Servidor de Centiox",
     detalle: e.servidor === null ? "Preguntando…" : e.servidor.ms === null ? "No contesta. Puede ser tu conexión o el servidor." : `Contesta en ${e.servidor.ms} ms.`,
   });
 
@@ -88,7 +88,7 @@ export function comprobaciones(e: Entrada): Comprobacion[] {
     granted: ["bien", "Este dispositivo deja mostrar notificaciones."],
     default: ["mirar", "Aún no se ha dado permiso para notificar en este dispositivo."],
     denied: ["mal", "Las notificaciones están bloqueadas en este navegador. Se cambia en los ajustes del sitio."],
-    sinsoporte: ["mirar", "Este navegador no sabe mostrar notificaciones. En iPhone hay que añadir Gradiox a la pantalla de inicio."],
+    sinsoporte: ["mirar", "Este navegador no sabe mostrar notificaciones. En iPhone hay que añadir Centiox a la pantalla de inicio."],
   };
   pon({ id: "permiso", grupo: "avisar", nivel: permisos[e.permiso][0], titulo: "Notificaciones en este dispositivo", detalle: permisos[e.permiso][1], href: "/notificaciones" });
   pon({
@@ -99,7 +99,7 @@ export function comprobaciones(e: Entrada): Comprobacion[] {
     id: "guardias", grupo: "avisar", nivel: e.guardias === 0 ? "mal" : "simulado", titulo: "Guardias y escalado", href: "/notificaciones",
     detalle: e.guardias === 0 ? "No hay nadie en la lista de guardias." : `${plural(e.guardias, "puesto", "puestos")} en la cadena, ${e.esperaMin} min de espera entre uno y otro. Simulado: hoy no se manda ningún SMS ni se llama a nadie.`,
   });
-  pon({ id: "cerrada", grupo: "avisar", nivel: "mirar", titulo: "Avisos con Gradiox cerrado", detalle: "No llegan. Hace falta un servidor que vigile cuando nadie tiene el programa abierto; es lo primero que pide una instalación real." });
+  pon({ id: "cerrada", grupo: "avisar", nivel: "mirar", titulo: "Avisos con Centiox cerrado", detalle: "No llegan. Hace falta un servidor que vigile cuando nadie tiene el programa abierto; es lo primero que pide una instalación real." });
 
   pon({ id: "linea", grupo: "dispositivo", nivel: e.enLinea ? "bien" : "mal", titulo: "Conexión a internet", detalle: e.enLinea ? "Este dispositivo tiene conexión." : "Este dispositivo está sin conexión. Lo que ves puede estar parado." });
   const desfase = e.servidor?.desfaseS ?? null;

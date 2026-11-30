@@ -1,7 +1,7 @@
 "use client";
 
 // En la ficha del cliente del panel interno: quién de ese cliente entra en la
-// app de Gradiox y qué instalaciones conectadas son suyas. Cada usuario solo
+// app de Centiox y qué instalaciones conectadas son suyas. Cada usuario solo
 // ve las instalaciones marcadas aquí.
 
 import { Copy, KeyRound, Plus, Trash2, UserCheck, UserX } from "lucide-react";
@@ -62,7 +62,7 @@ export function AppCliente({ cliente, nombreCliente, instalaciones }: { cliente:
   const copiar = async () => {
     if (!nueva) return;
     try {
-      await navigator.clipboard.writeText(`Gradiox · https://gradiox.com/login\nUsuario: ${nueva.usuario}\nContraseña: ${nueva.clave}`);
+      await navigator.clipboard.writeText(`Centiox · https://gradiox.com/login\nUsuario: ${nueva.usuario}\nContraseña: ${nueva.clave}`);
       setCopiado(true);
     } catch {
       // Sin portapapeles se copia a mano.
@@ -77,8 +77,8 @@ export function AppCliente({ cliente, nombreCliente, instalaciones }: { cliente:
       <section className="gx-tarjeta gx-pila" aria-labelledby="f-app-que" style={{ gap: 10 }}>
         <h2 id="f-app-que">Cómo funciona</h2>
         <p className="gx-nota" style={{ margin: 0 }}>
-          Cada persona de {nombreCliente || "este cliente"} entra en la app de Gradiox (gradiox.com) con su usuario y su contraseña. Solo ve las instalaciones conectadas que estén marcadas aquí como suyas: las de otros clientes no le aparecen en ningún sitio, ni en Hoy, ni en Servicios, ni en Históricos.
-          La contraseña la crea Gradiox y se enseña una sola vez; no se guarda, solo su huella, así que si se pierde se crea otra. Al crear otra o desactivar a alguien, se le cierra la sesión en todos sus aparatos.
+          Cada persona de {nombreCliente || "este cliente"} entra en la app de Centiox (gradiox.com) con su usuario y su contraseña. Solo ve las instalaciones conectadas que estén marcadas aquí como suyas: las de otros clientes no le aparecen en ningún sitio, ni en Hoy, ni en Servicios, ni en Históricos.
+          La contraseña la crea Centiox y se enseña una sola vez; no se guarda, solo su huella, así que si se pierde se crea otra. Al crear otra o desactivar a alguien, se le cierra la sesión en todos sus aparatos.
         </p>
       </section>
 

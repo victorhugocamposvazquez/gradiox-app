@@ -1,4 +1,4 @@
-// Los planes de una instalación: lo que Gradiox hace por su cuenta en ella, vigilar o
+// Los planes de una instalación: lo que Centiox hace por su cuenta en ella, vigilar o
 // ajustar. Es la pestaña «Planes» de cada instalación en ops. Aquí solo los que ya
 // existen o se pueden construir con lo diseñado en docs/rendimiento.md; el catálogo
 // completo y su porqué están en el documento «Zonas y planes». Al construir uno,
@@ -35,7 +35,7 @@ export const PLANES: Plan[] = [
     nombre: "Condensación flotante",
     clase: "ajusta",
     que: "Baja la presión de condensación cuando fuera hace fresco: los compresores trabajan menos para el mismo frío.",
-    necesita: "Sonda exterior, analizador de red del frío y que el autómata acepte esa consigna desde Gradiox.",
+    necesita: "Sonda exterior, analizador de red del frío y que el autómata acepte esa consigna desde Centiox.",
     estado: "pendiente",
   },
   {

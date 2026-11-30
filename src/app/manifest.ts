@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 
-// Permite instalar Gradiox como una app en el móvil y en el ordenador. En iPhone hace falta para
+// Permite instalar Centiox como una app en el móvil y en el ordenador. En iPhone hace falta para
 // que el sistema deje enseñar notificaciones.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Gradiox",
-    short_name: "Gradiox",
+    name: "Centiox",
+    short_name: "Centiox",
     description: "Control de servicios de frío. Demostración con datos simulados.",
     id: "/",
     // Sin sesión, /login enseña la entrada; con sesión, lleva a Hoy.
@@ -22,9 +22,9 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     lang: "es",
     icons: [
-      { src: "/icono2-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/icono2-512.png", sizes: "512x512", type: "image/png" },
-      { src: "/icono2-mascara-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/centiox-icono-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/centiox-icono-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/centiox-icono-mascara-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }

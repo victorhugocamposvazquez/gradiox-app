@@ -1,5 +1,5 @@
 // Recepción de mercancía: la temperatura a la que llega el género y en qué servicio entra.
-// Todo lo que hay aquí lo escribe una persona; Gradiox solo lo compara con el límite del servicio.
+// Todo lo que hay aquí lo escribe una persona; Centiox solo lo compara con el límite del servicio.
 
 export type Recepcion = { id: string; cuando: number; camaraId: string; producto: string; proveedor: string; temp: number; nota: string };
 

@@ -3,7 +3,7 @@ import { ArrowLeft, Building2, Factory, type LucideIcon, ShieldCheck, UserRound 
 import { VisitasSoporte } from "@/components/visitas-soporte";
 import { EN_PREPARACION, SEGURIDAD } from "@/lib/seguridad";
 
-export const metadata = { title: "Seguridad · Gradiox" };
+export const metadata = { title: "Seguridad · Centiox" };
 
 const ICONOS: Record<string, LucideIcon> = { planta: Factory, cuenta: UserRound, gradiox: Building2 };
 
@@ -16,14 +16,14 @@ export default function Seguridad() {
       <header className="gx-cabecera">
         <div>
           <h1>Seguridad</h1>
-          <p className="gx-sub">Cómo protege Gradiox tu instalación y tus datos. Aquí solo está lo que ya funciona; lo que falta va al final, dicho como tal.</p>
+          <p className="gx-sub">Cómo protege Centiox tu instalación y tus datos. Aquí solo está lo que ya funciona; lo que falta va al final, dicho como tal.</p>
         </div>
       </header>
 
       <div className="gx-pila">
         <section className="gx-tarjeta realce gx-resumen" aria-label="En una frase">
           <span className="gx-chip"><ShieldCheck size={14} strokeWidth={1.8} aria-hidden="true" /> En una frase</span>
-          <p>Gradiox mira tu instalación sin abrir ninguna puerta en tu red, no puede tocar nada sin tu llave, y tu frío sigue funcionando igual aunque Gradiox o internet se caigan.</p>
+          <p>Centiox mira tu instalación sin abrir ninguna puerta en tu red, no puede tocar nada sin tu llave, y tu frío sigue funcionando igual aunque Centiox o internet se caigan.</p>
         </section>
 
         {SEGURIDAD.map((b) => {
@@ -46,7 +46,7 @@ export default function Seguridad() {
 
         <section className="gx-tarjeta" aria-labelledby="seg-visitas">
           <h2 id="seg-visitas" className="gx-titulo-seccion">Visitas de soporte a tu app</h2>
-          <p className="gx-sub">Cada vez que alguien de Gradiox ha entrado a ver tu app, con su motivo.</p>
+          <p className="gx-sub">Cada vez que alguien de Centiox ha entrado a ver tu app, con su motivo.</p>
           <VisitasSoporte />
         </section>
 

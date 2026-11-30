@@ -1,4 +1,4 @@
-// Instalar Gradiox como app en este dispositivo. Solo se usa en el navegador.
+// Instalar Centiox como app en este dispositivo. Solo se usa en el navegador.
 // El navegador avisa una vez, pronto, de que la app se puede instalar: se guarda
 // ese aviso para ofrecer el botón más tarde, cuando la persona lo pida.
 
